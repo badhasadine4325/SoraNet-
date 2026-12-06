@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="om" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#09090b">
+    <title>SoraNet — Global Video, Music, Nasheed & Social Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sora: {
+                            dark: '#09090b',
+                            card: '#121217',
+                            elevated: '#1b1b22',
+                            border: '#272732',
+                            rose: '#f43f5e',
+                            indigo: '#6366f1',
+                            emerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Mobile-first smooth app feel across iPhone Safari, Samsung Chrome & Telegram */
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background: rgba(18, 18, 23, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        @keyframes pulseLive {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.08); }
+        }
+        .live-pulse {
+            animation: pulseLive 1.4s infinite;
+        }
+        @keyframes viralGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
+            50% { box-shadow: 0 0 18px 2px rgba(244, 63, 94, 0.2); }
+        }
+        .viral-card {
+            animation: viralGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="bg-sora-dark text-zinc-100 font-sans antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-panel border-b border-sora-border h-14 md:h-16 px-3 md:px-6 flex items-center justify-between gap-2">
+        <!-- Brand Logo & Browser/Telegram Compatibility Pill -->
+        <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('home')">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-600 via-pink-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-rose-600/25">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.14v14l11-7-11-7z"/>
+                </svg>
+            </div>
+            <div class="flex flex-col">
+                <div class="flex items-center gap-1.5">
+                    <span class="font-extrabold text-lg md:text-xl tracking-tight bg-gradient-to-r from-white via-zinc-100 to-rose-400 bg-clip-text text-transparent leading-none">SoraNet</span>
+                    <span id="envBadge" class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[9px] font-bold uppercase">Web & Telegram</span>
+                </div>
+                <span class="text-[10px] text-zinc-400 font-medium">60s–2m Shorts • 24H Long</span>
+            </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="hidden sm:flex items-center flex-1 max-w-md mx-3">
+            <div class="relative w-full">
+                <input type="text" id="desktopSearchInput" oninput="syncSearch(this.value)" placeholder="Barbaadi / Search videos, nasheed, music, creators..." 
+                    class="w-full bg-sora-elevated border border-sora-border rounded-full py-2 pl-4 pr-10 text-xs md:text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-rose-500 transition">
+                <svg class="w-4 h-4 text-zinc-400 absolute right-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Right Controls: Afaan Oromoo / English Toggle, World Languages & Settings -->
+        <div class="flex items-center gap-1.5 md:gap-2 shrink-0">
+            <button onclick="togglePrimaryLanguage()" id="langToggleBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-sora-elevated hover:bg-zinc-800 border border-sora-border text-[11px] md:text-xs font-bold text-rose-400 transition">
+                <span>🌐</span>
+                <span id="langToggleLabel">Afaan Oromoo</span>
+            </button>
+
+            <select id="globalLangDropdown" onchange="handleGlobalLanguage(this.value)" aria-label="Global Languages" class="hidden lg:block bg-sora-elevated border border-sora-border rounded-full px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500">
+                <option value="om">🇪🇹 Afaan Oromoo</option>
+                <option value="en">🇺🇸 English</option>
+                <option value="am">🇪🇹 አማርኛ</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="sw">🇰🇪 Kiswahili</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
+
+            <button onclick="switchTab('settings')" class="p-2 rounded-full bg-sora-elevated hover:bg-zinc-800 border border-sora-border text-zinc-200 transition" title="Settings">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="hidden md:flex fixed top-16 left-0 bottom-0 w-64 glass-panel border-r border-sora-border flex-col justify-between p-3 z-30 overflow-y-auto">
+        <div class="space-y-1">
+            <button onclick="switchTab('home')" id="desk-home" class="desk-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-sora-elevated text-white font-semibold text-sm transition">
+                <span>🏠</span> <span data-i18n="nav_home">Fuula Jalqabaa (Home)</span>
+            </button>
+            <button onclick="switchTab('foryou')" id="desk-foryou" class="desk-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-zinc-400 hover:bg-sora-elevated hover:text-white text-sm transition">
+                <span>🔥</span> <span data-i18n="nav_foryou">For You & Following</span>
+            </button>
+            <button onclick="switchTab('live')" id="desk-live" class="desk-nav w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-zinc-400 hover:bg-sora-elevated hover:text-white text-sm transition">
+                <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 live-pulse"></span> <span data-i18n="nav_live">Live Room (1K+ Rule)</span></span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold">LIVE</span>
+            </button>
+            <button onclick="switchTab('inbox')" id="desk-inbox" class="desk-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-zinc-400 hover:bg-sora-elevated hover:text-white text-sm transition">
+                <span>💬</span> <span data-i18n="nav_inbox">Ergaa & Wal-quunnamtii</span>
+            </button>
+            <button onclick="switchTab('profile')" id="desk-profile" class="desk-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-zinc-400 hover:bg-sora-elevated hover:text-white text-sm transition">
+                <span>👤</span> <span data-i18n="nav_profile">Profile & Galii Koo</span>
+            </button>
+            <button onclick="switchTab('settings')" id="desk-settings" class="desk-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-zinc-400 hover:bg-sora-elevated hover:text-white text-sm transition">
+                <span>⚙️</span> <span data-i18n="nav_settings">Settings, Balance & Gifts</span>
+            </button>
+
+            <div class="pt-3 mt-3 border-t border-sora-border space-y-1">
+                <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1" data-i18n="payout_regions_label">Payout Regions</p>
+                <div class="px-3 py-2 rounded-xl bg-sora-card border border-sora-border text-[11px] text-zinc-300 space-y-1">
+                    <div class="flex justify-between"><span>🇪🇹 Ethiopia (Telebirr/CBE/E-birr)</span><span class="text-emerald-400 font-bold">ON</span></div>
+                    <div class="flex justify-between"><span>🇺🇸 USA • 🇨🇦 Canada • 🇬🇧 UK</span><span class="text-emerald-400 font-bold">ON</span></div>
+                    <div class="flex justify-between"><span>🌍 Africa & Global</span><span class="text-indigo-400 font-bold">LIVE</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Owner Vault Secret Trigger -->
+        <div class="pt-3 border-t border-sora-border">
+            <button onclick="openOwnerVaultModal()" class="w-full p-3 rounded-2xl bg-gradient-to-r from-indigo-950/90 to-rose-950/90 border border-indigo-500/30 text-left hover:border-rose-500/50 transition">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-white">🔐 SoraNet Owner Vault</span>
+                    <span class="text-[10px] text-amber-400 font-bold">10M/Mo</span>
+                </div>
+                <p class="text-[10px] text-zinc-400 mt-0.5">Abbaa Appii Qofaaf • 120M/Yr</p>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="pt-14 md:pt-16 pb-20 md:pb-10 md:pl-64 min-h-screen">
+
+        <!-- 7-Day Warning Banner (Shown if user has an active 7-day warning) -->
+        <div id="userWarningBanner" class="hidden mx-3 md:mx-6 mt-3 p-3.5 rounded-2xl bg-amber-950/70 border border-amber-500/50 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">⚠️</span>
+                <div>
+                    <p class="text-xs md:text-sm font-extrabold text-amber-300" data-i18n="warning_7d_title">Akeekkachiisa Torbaan 1 (7-Day Rule Warning)!</p>
+                    <p id="userWarningReason" class="text-xs text-amber-100/90">Seera SoraNet (arrabsoo, jechoota badoo, ykn qabiyyee dhorkame) cabsuu keessaniif akeekkachiisi guyyoota 7 (Torbaan 1) isiniif kennameera.</p>
+                </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold shrink-0">7 Days Active</span>
+        </div>
+
+        <!-- ==================== TAB 1: HOME (YOUTUBE STYLE + ALL MEDIA TYPES) ==================== -->
+        <section id="tab-home" class="tab-content block">
+            <!-- Mobile Search -->
+            <div class="sm:hidden px-3 pt-3">
+                <input type="text" id="mobileSearchInput" oninput="syncSearch(this.value)" placeholder="Barbaadi / Search SoraNet..." 
+                    class="w-full bg-sora-elevated border border-sora-border rounded-xl py-2 px-3.5 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-rose-500">
+            </div>
+
+            <!-- Category Pills (Short 60s-2m, Long up to 24h, Music, Nasheed, Photo, Viral) -->
+            <div class="sticky top-14 md:top-16 z-20 glass-panel border-b border-sora-border px-3 md:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="setHomeFilter('all', this)" class="home-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-black shrink-0 transition" data-i18n="filter_all">Hunda (All)</button>
+                <button onclick="setHomeFilter('viral', this)" class="home-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sora-elevated text-rose-400 border border-rose-500/30 hover:bg-zinc-800 shrink-0 transition">🔥 Viral / Trending</button>
+                <button onclick="setHomeFilter('short', this)" class="home-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sora-elevated text-zinc-200 hover:bg-zinc-800 shrink-0 transition">⚡ Short (60s–2m)</button>
+                <button onclick="setHomeFilter('long24h', this)" class="home-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sora-elevated text-indigo-300 border border-indigo-500/30 hover:bg-zinc-800 shrink-0 transition">⏱️ Long (Up to 24:00:00)</button>
+                <button onclick="setHomeFilter('music', this)" class="home-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sora-elevated text-zinc-200 hover:bg-zinc-800 shrink-0 transition">🎵 Music / Sirba</button>
+                <button onclick="setHomeFilter('nasheed', this)" class="home-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sora-elevated text-emerald-300 border border-emerald-500/30 hover:bg-zinc-800 shrink-0 transition">🌙 Nasheed / Nashiida</button>
+                <button onclick="setHomeFilter('photo', this)" class="home-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sora-elevated text-zinc-200 hover:bg-zinc-800 shrink-0 transition">🖼️ Photo Posts</button>
+            </div>
+
+            <!-- Ads & Owner Revenue Strip -->
+            <div class="mx-3 md:mx-6 mt-4 p-3.5 md:p-4 rounded-2xl bg-gradient-to-r from-rose-950/75 via-sora-card to-indigo-950/75 border border-rose-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase shrink-0 mt-0.5 sm:mt-0">SoraNet Ads</span>
+                    <div>
+                        <p class="text-xs md:text-sm font-extrabold text-white" data-i18n="ad_strip_title">Viidiyoo Gabaabaa (60s–2m), Dheeraa (24h), Music, Nasheed & Photo Maxxansi!</p>
+                        <p class="text-[11px] text-zinc-300" data-i18n="ad_strip_sub">Views irraa galii argadhu • Abbaan Appii 10M/Ji'a (120M/Waggaa) • Telebirr, E-birr & Baankii Itoophiyaa.</p>
+                    </div>
+                </div>
+                <button onclick="openUploadModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shrink-0 transition">+ Maxxansi</button>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div id="homeFeedGrid" class="p-3 md:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: FOR YOU & FOLLOWING (TIKTOK + YOUTUBE FEED) ==================== -->
+        <section id="tab-foryou" class="tab-content hidden p-3 md:p-6 max-w-4xl mx-auto space-y-5">
+            <div class="flex items-center justify-between gap-2 bg-sora-card border border-sora-border p-1.5 rounded-2xl">
+                <button onclick="setForYouMode('foryou', this)" id="fyModeForYou" class="fy-mode-btn flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs md:text-sm font-extrabold transition">
+                    🔥 For You (Viral)
+                </button>
+                <button onclick="setForYouMode('following', this)" id="fyModeFollowing" class="fy-mode-btn flex-1 py-2.5 rounded-xl text-zinc-400 hover:text-white text-xs md:text-sm font-bold transition">
+                    👥 Following / Subscribed (<span id="followingCountBadge">0</span>)
+                </button>
+            </div>
+
+            <div id="forYouStreamList" class="space-y-4">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: LIVE STREAMING (1,000 FOLLOWERS RULE + GIFTS + CHAT) ==================== -->
+        <section id="tab-live" class="tab-content hidden p-3 md:p-6 max-w-6xl mx-auto space-y-5">
+            <!-- 1,000 Followers / Subscribers Requirement Card -->
+            <div class="glass-panel border border-indigo-500/30 rounded-2xl p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-extrabold uppercase">1,000 Followers Rule</span>
+                        <span id="liveUnlockStatusBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Locked (&lt; 1,000)</span>
+                    </div>
+                    <h2 class="text-base md:text-lg font-extrabold text-white" data-i18n="live_rule_title">Seera Live Seenuu: Follow / Subscribe 1,000 Qabaachuu Qabaa</h2>
+                    <p class="text-xs text-zinc-400">
+                        Hordoftoota keessan amma: <strong id="currentFollowerCountDisplay" class="text-white">240</strong> / <strong class="text-emerald-400">1,000</strong>.
+                        Yoo 1,000 guuttan, Live Room keessatti tamsaasa kallattii seenuu dandeessu.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="boostFollowersDemo()" class="px-3.5 py-2 rounded-xl bg-sora-elevated hover:bg-zinc-800 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
+                        +800 Followers (Test 1,000+)
+                    </button>
+                    <button onclick="tryGoLive()" id="goLiveActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow-lg transition">
+                        🔴 Start My Live
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Stage + Gifts + Live Chat -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-rose-500/30 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80" alt="Live Stage" class="w-full h-full object-cover opacity-75">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/40"></div>
+
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-rose-600 text-white text-xs font-extrabold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-white live-pulse"></span> LIVE
+                                </span>
+                                <span id="liveChannelTitleBadge" class="px-2.5 py-1 rounded-md bg-black/70 text-xs font-bold text-zinc-200">
+                                    SoraNet Global Live • 👁️ <span id="liveViewersNum">18,450</span>
+                                </span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-600/80 text-white text-[10px] font-bold">Gifts & Chat ON</span>
+                        </div>
+
+                        <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                            <div>
+                                <h3 id="activeLiveStreamTitle" class="text-sm md:text-lg font-extrabold text-white">Afaan Oromoo & Global Creators Live 🇪🇹🌍</h3>
+                                <p class="text-xs text-zinc-300">Host: <span class="text-rose-400 font-bold">@soranet_official</span></p>
+                            </div>
+                            <button onclick="followHostLive()" id="liveHostFollowBtn" class="px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold hover:bg-zinc-200 transition">
+                                Follow Host
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Gifts Grid (Saved in Settings -> Balance & Gifts) -->
+                    <div class="glass-panel border border-sora-border rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-white">Kennaa Live Ergi (Send Live Gifts 🎁)</h3>
+                            <span class="text-xs text-amber-400 font-bold" id="giftCoinsBalanceLabel">Coins Balance: 5,000</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <button onclick="sendGiftInLive('🌹 Rose', 50)" class="p-3 rounded-xl bg-sora-elevated hover:bg-rose-950/50 border border-sora-border flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-2xl">🌹</span>
+                                <span class="text-xs font-bold text-white">Rose</span>
+                                <span class="text-[11px] text-amber-400">50 Coins</span>
+                            </button>
+                            <button onclick="sendGiftInLive('🔥 Fire', 150)" class="p-3 rounded-xl bg-sora-elevated hover:bg-amber-950/50 border border-sora-border flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-2xl">🔥</span>
+                                <span class="text-xs font-bold text-white">Fire</span>
+                                <span class="text-[11px] text-amber-400">150 Coins</span>
+                            </button>
+                            <button onclick="sendGiftInLive('💎 Diamond', 500)" class="p-3 rounded-xl bg-sora-elevated hover:bg-indigo-950/50 border border-sora-border flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-2xl">💎</span>
+                                <span class="text-xs font-bold text-white">Diamond</span>
+                                <span class="text-[11px] text-amber-400">500 Coins</span>
+                            </button>
+                            <button onclick="sendGiftInLive('👑 Crown', 1000)" class="p-3 rounded-xl bg-sora-elevated hover:bg-emerald-950/50 border border-sora-border flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-2xl">👑</span>
+                                <span class="text-xs font-bold text-white">Crown</span>
+                                <span class="text-[11px] text-amber-400">1,000 Coins</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Chat with Safety Filter -->
+                <div class="glass-panel border border-sora-border rounded-2xl flex flex-col h-[440px] lg:h-auto overflow-hidden">
+                    <div class="px-4 py-3 border-b border-sora-border bg-sora-elevated/70 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-white uppercase">Live Chat (Safe Mode)</span>
+                        <span class="text-[10px] text-emerald-400 font-bold">● Protected</span>
+                    </div>
+                    <div id="liveChatBox" class="flex-1 p-3.5 space-y-2 overflow-y-auto text-xs">
+                        <div class="p-2.5 rounded-xl bg-sora-elevated border border-sora-border">
+                            <span class="font-bold text-rose-400">@gadaa_finfinnee:</span> <span class="text-zinc-200">Akkam jirtu hundi keessan! Live SoraNet gaarii dha 🇪🇹</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-sora-elevated border border-sora-border">
+                            <span class="font-bold text-indigo-400">@maya_toronto:</span> <span class="text-zinc-200">Hello from Canada 🇨🇦! Love the music & nasheed section.</span>
+                        </div>
+                    </div>
+                    <form onsubmit="submitLiveChat(event)" class="p-3 border-t border-sora-border bg-sora-dark flex gap-2">
+                        <input type="text" id="liveChatInput" placeholder="Ergaa live barreessi..." class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Ergi</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: INBOX & DIRECT CHAT ==================== -->
+        <section id="tab-inbox" class="tab-content hidden p-3 md:p-6 max-w-4xl mx-auto space-y-4">
+            <div class="glass-panel border border-sora-border rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white" data-i18n="inbox_title">Bakka Wal-quunnamtii & Ergaa (Inbox & Chat)</h2>
+                    <p class="text-xs text-zinc-400">Hiriyaa fi hordoftoota SoraNet waliin haasa'aa ykn ergaa wal-jijjiiraa.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">Online</span>
+            </div>
+
+            <div class="bg-sora-card border border-sora-border rounded-2xl overflow-hidden flex flex-col h-[480px]">
+                <div class="px-4 py-3 border-b border-sora-border bg-sora-elevated flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-indigo-500 flex items-center justify-center text-xs font-extrabold">SN</div>
+                        <div>
+                            <p class="text-xs font-bold text-white">SoraNet Creators & Friends Chat</p>
+                            <p class="text-[10px] text-emerald-400">Active across Ethiopia, USA, Canada, UK & Global</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="directChatFeed" class="flex-1 p-4 space-y-3 overflow-y-auto text-xs">
+                    <div class="bg-sora-elevated border border-sora-border p-3 rounded-2xl max-w-md">
+                        <p class="font-bold text-indigo-400 mb-0.5">@soranet_team</p>
+                        <p class="text-zinc-200">Baga nagaan gara SoraNet dhuftan! Viidiyoo gabaabaa (60s–2m), dheeraa (hanga 24h), music, ykn nasheed maxxansuun galii argadhaa.</p>
+                    </div>
+                </div>
+                <form onsubmit="sendDirectChat(event)" class="p-3 border-t border-sora-border bg-sora-dark flex gap-2">
+                    <input type="text" id="directChatInput" placeholder="Ergaa kee asitti barreessi..." class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Send</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: PROFILE, EARNINGS & PAYOUTS ==================== -->
+        <section id="tab-profile" class="tab-content hidden p-3 md:p-6 max-w-5xl mx-auto space-y-6">
+            <!-- Profile Header -->
+            <div class="glass-panel border border-sora-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-600 via-pink-500 to-indigo-600 flex items-center justify-center text-2xl font-extrabold text-white shadow-lg">
+                        SN
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xl font-extrabold text-white">@soranet_creator</h2>
+                            <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">Creator Profile</span>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-0.5">Afaan Oromoo & English • Global Creator • Ethiopia & Worldwide</p>
+                        <div class="flex items-center gap-4 mt-2 text-xs font-bold">
+                            <span><strong id="profileFollowersStat" class="text-white">240</strong> <span class="text-zinc-400 font-normal">Followers</span></span>
+                            <span><strong id="profileFollowingStat" class="text-white">0</strong> <span class="text-zinc-400 font-normal">Following</span></span>
+                            <span><strong id="profilePostsStat" class="text-emerald-400">6</strong> <span class="text-zinc-400 font-normal">Posts</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openUploadModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">+ Upload Media</button>
+                    <button onclick="switchTab('settings')" class="px-4 py-2 rounded-xl bg-sora-elevated hover:bg-zinc-800 border border-sora-border text-zinc-200 text-xs font-bold">⚙️ Settings</button>
+                </div>
+            </div>
+
+            <!-- Creator View Earnings & Owner 10M/Mo (120M/Yr) Ledger -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Creator View Earnings -->
+                <div class="bg-sora-card border border-emerald-500/30 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase text-emerald-400">Creator View Earnings</span>
+                        <span class="text-xs font-bold text-zinc-300">55% Ad Share</span>
+                    </div>
+                    <p class="text-2xl font-extrabold text-white" id="creatorEarnedETB">64,350 ETB</p>
+                    <p class="text-xs text-zinc-400">≈ <span id="creatorEarnedUSD" class="text-emerald-300 font-bold">$495.00 USD</span> from Views & Gifts</p>
+                    <div class="pt-1">
+                        <label class="text-[11px] text-zinc-400 block mb-1">Simulate Views: <strong id="simViewsVal" class="text-white">330,000</strong></label>
+                        <input type="range" id="simViewsSlider" min="10000" max="5000000" step="10000" value="330000" oninput="updateCreatorViewEarnings()" class="w-full accent-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Owner Platform Revenue Policy (10M/Month x 12 Months = 120M/Year) -->
+                <div class="bg-sora-card border border-rose-500/30 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase text-rose-400">Owner Ads Rule (10M × 12)</span>
+                        <span class="text-xs font-bold text-amber-400">12 Months</span>
+                    </div>
+                    <p class="text-2xl font-extrabold text-white">10,000,000 <span class="text-sm font-semibold text-rose-400">/ Ji'a (Month)</span></p>
+                    <p class="text-xs text-emerald-400 font-bold">Waggaa 1 (Ji'a 12): 120,000,000 (120M)</p>
+                    <p class="text-[11px] text-zinc-400">Kaffaltii abbaa appii: Telebirr, E-birr & Baankii Itoophiyaa hunda.</p>
+                </div>
+            </div>
+
+            <!-- Global & Ethiopian Payout Methods -->
+            <div class="bg-sora-card border border-sora-border rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Karaa Kaffaltii (Ethiopia & Global Payouts)</h3>
+                        <p class="text-xs text-zinc-400">Telebirr, E-birr, CBE, Awash Bank, Dashen, Abyssinia, USA, Canada, UK & Africa.</p>
+                    </div>
+                    <select id="payoutRegionSelect" onchange="renderPayoutOptions()" class="bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs font-bold text-white">
+                        <option value="ET">🇪🇹 Ethiopia (All Banks, Telebirr, E-birr)</option>
+                        <option value="US">🇺🇸 United States (America)</option>
+                        <option value="CA">🇨🇦 Canada</option>
+                        <option value="UK">🇬🇧 United Kingdom (UK)</option>
+                        <option value="AF">🌍 Africa & Worldwide</option>
+                    </select>
+                </div>
+
+                <div id="payoutCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <input type="text" id="payoutDestinationInput" placeholder="Lakkoofsa Telebirr / E-birr / Account Baankii..." class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                    <button onclick="submitPayoutRequest()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">Withdraw Payout</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: SETTINGS (BALANCE, GIFTS, LANGUAGE, PRIVACY) ==================== -->
+        <section id="tab-settings" class="tab-content hidden p-3 md:p-6 max-w-4xl mx-auto space-y-5">
+            <div class="glass-panel border border-sora-border rounded-2xl p-5">
+                <h2 class="text-xl font-extrabold text-white" data-i18n="settings_heading">Settings (Balance, Live Gifts 🎁, Language & Rules)</h2>
+                <p class="text-xs text-zinc-400 mt-1">Qabeenya/Balance, Kennaa Live (Rose, Fire, Diamond, Crown), Afaan, fi qajeelfama hawaasaa as keessaa ilaalaa.</p>
+            </div>
+
+            <!-- Balance & Live Gifts Summary inside Settings -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-sora-card border border-sora-border rounded-2xl p-4">
+                    <p class="text-xs text-zinc-400">Account Balance</p>
+                    <p class="text-xl font-extrabold text-emerald-400 mt-1" id="settingsBalanceETB">64,350 ETB</p>
+                    <p class="text-[11px] text-zinc-400" id="settingsCoinsSummary">5,000 Gift Coins</p>
+                </div>
+                <div class="bg-sora-card border border-sora-border rounded-2xl p-4">
+                    <p class="text-xs text-zinc-400">Live Gifts Sent / Received</p>
+                    <p class="text-xl font-extrabold text-amber-400 mt-1" id="settingsGiftsCount">0 Gifts</p>
+                    <p class="text-[11px] text-zinc-400">🌹 🔥 💎 👑</p>
+                </div>
+                <div class="bg-sora-card border border-sora-border rounded-2xl p-4">
+                    <p class="text-xs text-zinc-400">Rule & Warning Status</p>
+                    <p id="settingsWarningStatus" class="text-xl font-extrabold text-emerald-400 mt-1">Clean ✓</p>
+                    <p class="text-[11px] text-zinc-400">7-Day Warning Monitor</p>
+                </div>
+            </div>
+
+            <!-- Recent Live Gifts History -->
+            <div class="bg-sora-card border border-sora-border rounded-2xl p-4 space-y-2.5">
+                <h3 class="text-sm font-bold text-white">Kennaa Live Galmaa'an (Live Gifts Log 🎁)</h3>
+                <div id="settingsGiftsLog" class="space-y-2 text-xs text-zinc-300">
+                    <p class="text-zinc-500">Kennaan Live yeroo ergitan asitti ni mul'ata.</p>
+                </div>
+            </div>
+
+            <!-- Language & Safety Preferences -->
+            <div class="bg-sora-card border border-sora-border rounded-2xl p-4 space-y-3">
+                <h3 class="text-sm font-bold text-white">Afaan & Eegumsa (Language & Safety)</h3>
+                <div class="flex items-center justify-between py-2 border-b border-sora-border text-xs">
+                    <span>Afaan Ijoo (Afaan Oromoo / English)</span>
+                    <button onclick="togglePrimaryLanguage()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">Switch Language</button>
+                </div>
+                <div class="flex items-center justify-between py-2 text-xs">
+                    <span>Seera Dhorkaa (No Nudity / Porn / Hate Speech / Abuse)</span>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">Enforced Strictly</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM BAR (HOME, FOR YOU, + UPLOAD, INBOX, PROFILE) ==================== -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-panel border-t border-sora-border h-16 px-1 flex items-center justify-around">
+        <button onclick="switchTab('home')" id="mob-home" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-rose-500 w-14">
+            <span class="text-lg leading-none">🏠</span>
+            <span class="text-[10px] font-bold">Home</span>
+        </button>
+        <button onclick="switchTab('foryou')" id="mob-foryou" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-zinc-400 w-14">
+            <span class="text-lg leading-none">🔥</span>
+            <span class="text-[10px] font-medium">ForYou</span>
+        </button>
+        <!-- Center + Upload Button -->
+        <button onclick="openUploadModal()" class="flex items-center justify-center w-12 h-9 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-600 text-white shadow-lg shadow-rose-600/30 active:scale-95 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <button onclick="switchTab('inbox')" id="mob-inbox" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-zinc-400 w-14">
+            <span class="text-lg leading-none">💬</span>
+            <span class="text-[10px] font-medium">Inbox</span>
+        </button>
+        <button onclick="switchTab('profile')" id="mob-profile" class="mob-nav flex flex-col items-center justify-center gap-0.5 text-zinc-400 w-14">
+            <span class="text-lg leading-none">👤</span>
+            <span class="text-[10px] font-medium">Profile</span>
+        </button>
+    </nav>
+
+    <!-- ==================== CREATE / UPLOAD MODAL (WITH MUSIC/NASHEED PICKER, 60s-2m & 24h) ==================== -->
+    <div id="uploadModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-3 overflow-y-auto">
+        <div class="bg-sora-card border border-sora-border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl my-4">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-sora-border bg-sora-elevated/60">
+                <h3 class="text-sm md:text-base font-extrabold text-white">Maxxansi / Upload (Video, Music, Nasheed, Photo)</h3>
+                <button onclick="closeUploadModal()" class="text-zinc-400 hover:text-white text-lg font-bold">✕</button>
+            </div>
+            <form onsubmit="handlePublishPost(event)" class="p-4 md:p-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1">Mata-duree / Title *</label>
+                    <input type="text" id="postTitleInput" required placeholder="Fkn: Nashiidaa Haaraa, Sirba, Viidiyoo 24h, ykn Suuraa..." class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2 text-xs md:text-sm text-white focus:outline-none focus:border-rose-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1">Gosa / Type</label>
+                        <select id="postTypeSelect" onchange="autoSelectDurationByType()" class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white">
+                            <option value="short">⚡ Short (60s–2m)</option>
+                            <option value="long24h">⏱️ Long Video (Up to 24:00:00)</option>
+                            <option value="music">🎵 Music / Sirba</option>
+                            <option value="nasheed">🌙 Nasheed / Nashiida</option>
+                            <option value="photo">🖼️ Photo Post</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1">Dheerina / Duration</label>
+                        <select id="postDurationSelect" class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white">
+                            <option value="01:00">01:00 (60 Seconds Short)</option>
+                            <option value="02:00">02:00 (2 Minutes Short)</option>
+                            <option value="05:30">05:30 (Song / Nasheed)</option>
+                            <option value="24:00:00">24:00:00 (24 Hours Long)</option>
+                            <option value="PHOTO">PHOTO (Image Post)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Favorite Song / Music Picker for Recording/Posting -->
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1">Sirba / Music Jaallatamaa Filadhu (Favorite Sound)</label>
+                    <select id="postSoundSelect" class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white">
+                        <option value="⭐ Favorite: Oromia Acoustic Mix">⭐ Favorite: Oromia Acoustic Mix</option>
+                        <option value="⭐ Favorite: Peaceful Nasheed Vocals">⭐ Favorite: Peaceful Nasheed Vocals</option>
+                        <option value="⭐ Favorite: East Africa Afrobeat">⭐ Favorite: East Africa Afrobeat</option>
+                        <option value="🔇 No Background Sound">🔇 No Background Sound</option>
+                    </select>
+                </div>
+
+                <!-- Simulated File / Camera Capture Selector -->
+                <div class="p-3 rounded-xl bg-sora-elevated border border-dashed border-zinc-600 flex items-center justify-between gap-2">
+                    <div class="text-xs">
+                        <p class="font-bold text-white">📷 Camera / Gallery File</p>
+                        <p id="selectedMediaLabel" class="text-[11px] text-emerald-400">Ready to record or upload (Safe Filter ON)</p>
+                    </div>
+                    <button type="button" onclick="simulateCameraCapture()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0">
+                        Record / Pick
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between text-xs bg-rose-950/30 border border-rose-500/20 rounded-xl px-3 py-2">
+                    <span class="text-rose-200 font-semibold">🔥 Viral Boost Auto-Enable</span>
+                    <input type="checkbox" id="postViralCheck" checked class="w-4 h-4 accent-rose-500">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2 rounded-xl bg-sora-elevated text-xs font-bold text-zinc-300">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-600 text-white text-xs font-extrabold shadow-lg">Publish Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MEDIA PLAYER & REPORT MODAL ==================== -->
+    <div id="mediaViewerModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden overflow-y-auto p-3 md:p-6">
+        <div class="max-w-3xl mx-auto bg-sora-card border border-sora-border rounded-2xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-sora-border bg-sora-dark">
+                <span id="viewerBadge" class="text-xs font-extrabold text-rose-400">SoraNet Player</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="reportCurrentMedia()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold">🚩 Report</button>
+                    <button onclick="closeMediaViewer()" class="p-1.5 rounded-full bg-sora-elevated text-zinc-300 hover:text-white">✕</button>
+                </div>
+            </div>
+
+            <div class="relative aspect-video bg-black flex items-center justify-center">
+                <img id="viewerThumb" src="" alt="Media" class="w-full h-full object-cover opacity-80">
+                <span id="viewerDurationPill" class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 text-xs font-extrabold text-white">01:30</span>
+                <button onclick="showToast('Playing media smoothly on SoraNet ▶')" class="w-16 h-16 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white flex items-center justify-center shadow-2xl text-2xl">▶</button>
+            </div>
+
+            <div class="p-4 md:p-5 space-y-4">
+                <div>
+                    <h3 id="viewerTitle" class="text-lg font-extrabold text-white">Title</h3>
+                    <p id="viewerSubInfo" class="text-xs text-zinc-400 mt-0.5">Creator • Sound • Views</p>
+                </div>
+
+                <!-- Like, Follow/Subscribe, Repost, Copy Link, Share -->
+                <div class="flex flex-wrap items-center justify-between gap-2 py-3 border-y border-sora-border">
+                    <button onclick="toggleViewerFollow()" id="viewerFollowBtn" class="px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold hover:bg-zinc-200 transition">
+                        Follow / Subscribe
+                    </button>
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                        <button onclick="toggleViewerLike()" id="viewerLikeBtn" class="px-3 py-1.5 rounded-full bg-sora-elevated border border-sora-border text-xs font-bold text-white">👍 <span id="viewerLikeNum">0</span></button>
+                        <button onclick="repostViewerMedia()" class="px-3 py-1.5 rounded-full bg-sora-elevated border border-sora-border text-xs font-bold text-emerald-400">🔁 Repost</button>
+                        <button onclick="copyViewerLink()" class="px-3 py-1.5 rounded-full bg-sora-elevated border border-sora-border text-xs font-bold text-indigo-400">🔗 Copy Link</button>
+                        <button onclick="shareViewerMedia()" class="px-3 py-1.5 rounded-full bg-sora-elevated border border-sora-border text-xs font-bold text-rose-400">📤 Share</button>
+                    </div>
+                </div>
+
+                <!-- Comments Box -->
+                <div class="space-y-2.5">
+                    <div class="flex gap-2">
+                        <input type="text" id="viewerCommentInput" placeholder="Yaada barreessi / Write a comment..." class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
+                        <button onclick="addViewerComment()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Post</button>
+                    </div>
+                    <div id="viewerCommentsList" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== OWNER-ONLY SECRET ADMIN VAULT MODAL ==================== -->
+    <div id="ownerVaultModal" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-md hidden overflow-y-auto p-3 md:p-6">
+        <div class="max-w-5xl mx-auto bg-sora-card border border-indigo-500/40 rounded-2xl overflow-hidden shadow-2xl my-4">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-sora-border bg-gradient-to-r from-indigo-950/80 to-rose-950/80">
+                <div>
+                    <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold uppercase">Owner Only • Private Control</span>
+                    <h2 class="text-base md:text-xl font-extrabold text-white mt-0.5">SoraNet Owner Vault (Bulchiinsa Abbaa Appii Qofaaf)</h2>
+                </div>
+                <button onclick="closeOwnerVaultModal()" class="p-2 rounded-full bg-black/50 text-zinc-200 hover:text-white font-bold">✕</button>
+            </div>
+
+            <!-- Owner Passcode Gate (Default unlockable with 1 click or PIN "soranet-owner") -->
+            <div id="ownerPinGate" class="p-6 space-y-4 text-center">
+                <p class="text-sm font-bold text-white">Koodii Abbaa Appii (Owner Passcode) Galchi</p>
+                <p class="text-xs text-zinc-400">Abbaan SoraNet qofti namoota hundaa to'achuu, 7-day warning kennuu, report ilaaluu, fi galii 10M/ji'a baafachuu danda'a.</p>
+                <div class="max-w-xs mx-auto flex gap-2">
+                    <input type="password" id="ownerPinInput" value="soranet-owner" class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white">
+                    <button onclick="unlockOwnerVault()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Unlock</button>
+                </div>
+            </div>
+
+            <!-- Unlocked Owner Dashboard -->
+            <div id="ownerVaultContent" class="hidden p-4 md:p-6 space-y-6">
+                <!-- 10M/Month x 12 Months = 120M/Year Summary -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-sora-elevated border border-rose-500/30">
+                        <p class="text-xs text-zinc-400">Owner Monthly Revenue</p>
+                        <p class="text-2xl font-extrabold text-rose-400 mt-1">10,000,000</p>
+                        <p class="text-[11px] text-zinc-400">Ji'aan 10M (Ads & Platform)</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sora-elevated border border-emerald-500/30">
+                        <p class="text-xs text-zinc-400">Owner 12-Month Yearly Total</p>
+                        <p class="text-2xl font-extrabold text-emerald-400 mt-1">120,000,000</p>
+                        <p class="text-[11px] text-zinc-400">10M × 12 Ji'a = 120M Waggaatti</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sora-elevated border border-indigo-500/30">
+                        <p class="text-xs text-zinc-400">Owner Payout Channels (ET)</p>
+                        <p class="text-sm font-extrabold text-indigo-300 mt-1">Telebirr • E-birr • All ET Banks</p>
+                        <button onclick="showToast('Owner payout processed via Telebirr / E-birr / ET Bank ✓')" class="mt-2 px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Receive Owner Payout</button>
+                    </div>
+                </div>
+
+                <!-- User Control & 7-Day Warning / Ban Table -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-extrabold text-white">Namoota To'achuu (Monitor Users, 7-Day Warning ⚠️ & Ban)</h3>
+                    <div id="ownerUsersControlList" class="space-y-2.5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Reports Queue -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-extrabold text-rose-400">Reports Queue (Qabiyyee & Account Gabaafaman)</h3>
+                    <div id="ownerReportsList" class="space-y-2 text-xs">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastBox" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-80 z-50 bg-zinc-900 border border-emerald-500/40 text-white px-4 py-3 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <p id="toastText" class="text-xs font-bold"></p>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. TRANSLATIONS (Afaan Oromoo & English) ---
+        const dict = {
+            om: {
+                nav_home: "Fuula Jalqabaa (Home)",
+                nav_foryou: "For You & Following",
+                nav_live: "Live Room (1K+ Rule)",
+                nav_inbox: "Ergaa & Wal-quunnamtii",
+                nav_profile: "Profile & Galii Koo",
+                nav_settings: "Settings, Balance & Gifts",
+                payout_regions_label: "Biyyoota Kaffaltii",
+                filter_all: "Hunda (All)",
+                ad_strip_title: "Viidiyoo Gabaabaa (60s–2m), Dheeraa (24h), Music, Nasheed & Photo Maxxansi!",
+                ad_strip_sub: "Views irraa galii argadhu • Abbaan Appii 10M/Ji'a (120M/Waggaa) • Telebirr, E-birr & Baankii Itoophiyaa.",
+                live_rule_title: "Seera Live Seenuu: Follow / Subscribe 1,000 Qabaachuu Qabaa",
+                inbox_title: "Bakka Wal-quunnamtii & Ergaa (Inbox & Chat)",
+                settings_heading: "Settings (Balance, Live Gifts 🎁, Language & Rules)",
+                warning_7d_title: "Akeekkachiisa Torbaan 1 (7-Day Rule Warning)!"
+            },
+            en: {
+                nav_home: "Home Feed",
+                nav_foryou: "For You & Following",
+                nav_live: "Live Room (1K+ Rule)",
+                nav_inbox: "Inbox & Chat",
+                nav_profile: "Profile & Earnings",
+                nav_settings: "Settings, Balance & Gifts",
+                payout_regions_label: "Payout Regions",
+                filter_all: "All Media",
+                ad_strip_title: "Upload Shorts (60s–2m), Long (Up to 24h), Music, Nasheed & Photos!",
+                ad_strip_sub: "Earn from views • Owner Ads 10M/Mo (120M/Yr) • Telebirr, E-birr & All Ethiopian Banks.",
+                live_rule_title: "Live Access Rule: Requires 1,000 Followers / Subscribers",
+                inbox_title: "Direct Messages & Community Chat",
+                settings_heading: "Settings (Balance, Live Gifts 🎁, Language & Safety)",
+                warning_7d_title: "7-Day Community Guideline Warning!"
+            }
+        };
+
+        // Forbidden / abusive / explicit keywords check (No nudity, porn, hate speech, insults)
+        const blockedWords = ["porn", "nude", "nudity", "sex", "salala", "qullaa", "arrabsoo", "stupid", "idiot", "hate"];
+
+        // --- 2. PERSISTENT STATE (`localStorage`) ---
+        const KEYS = {
+            MEDIA: 'soranet_all_media_v3',
+            LIKES: 'soranet_likes_v3',
+            FOLLOWING: 'soranet_following_v3',
+            REPOSTS: 'soranet_reposts_v3',
+            COMMENTS: 'soranet_comments_v3',
+            FOLLOWERS: 'soranet_followers_count_v3',
+            COINS: 'soranet_gift_coins_v3',
+            GIFTS_LOG: 'soranet_gifts_log_v3',
+            WARNING: 'soranet_7d_warning_v3',
+            REPORTS: 'soranet_reports_v3',
+            USERS: 'soranet_admin_users_v3'
+        };
+
+        const defaultMedia = [
+            {
+                id: 1,
+                title: "24:00:00 Full Oromia & Global Culture Documentary Stream",
+                creator: "@oromia_heritage",
+                type: "long24h",
+                duration: "24:00:00",
+                sound: "⭐ Favorite: Oromia Acoustic Mix",
+                views: "1.4M views",
+                likes: 89200,
+                viral: true,
+                thumb: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                title: "90 Seconds Short: How Creators Earn from SoraNet Views ⚡",
+                creator: "@soranet_creators",
+                type: "short",
+                duration: "01:30",
+                sound: "⭐ Favorite: East Africa Afrobeat",
+                views: "640K views",
+                likes: 41500,
+                viral: true,
+                thumb: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                title: "Nashiidaa Nagaa fi Abdii — Peaceful Nasheed Vocals 🌙",
+                creator: "@nashiida_galma",
+                type: "nasheed",
+                duration: "04:45",
+                sound: "⭐ Favorite: Peaceful Nasheed Vocals",
+                views: "910K views",
+                likes: 73400,
+                viral: true,
+                thumb: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                title: "Sirba Aadaa & Modern Music Mix 2026 🎵",
+                creator: "@biftu_music",
+                type: "music",
+                duration: "05:18",
+                sound: "⭐ Favorite: Oromia Acoustic Mix",
+                views: "1.8M views",
+                likes: 112000,
+                viral: true,
+                thumb: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                title: "Finfinnee Sunrise & Highlands Photo Story 🖼️",
+                creator: "@addis_lens",
+                type: "photo",
+                duration: "PHOTO",
+                sound: "⭐ Favorite: Oromia Acoustic Mix",
+                views: "320K views",
+                likes: 27800,
+                viral: false,
+                thumb: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                title: "2 Minutes Short: iPhone, Samsung & Telegram Web App Guide",
+                creator: "@tech_finfinnee",
+                type: "short",
+                duration: "02:00",
+                sound: "⭐ Favorite: East Africa Afrobeat",
+                views: "495K views",
+                likes: 33900,
+                viral: false,
+                thumb: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        function loadData(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function saveData(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {}
+        }
+
+        let primaryLang = 'om';
+        let homeFilter = 'all';
+        let forYouMode = 'foryou';
+        let searchQuery = '';
+        let activeMedia = null;
+        let mediaRecordedFlag = false;
+
+        let mediaList = loadData(KEYS.MEDIA, defaultMedia);
+        let likedIds = loadData(KEYS.LIKES, []);
+        let followingList = loadData(KEYS.FOLLOWING, ["@oromia_heritage"]);
+        let repostedIds = loadData(KEYS.REPOSTS, []);
+        let commentsMap = loadData(KEYS.COMMENTS, {
+            1: [{ author: "@caalaa_et", text: "24-hour video kun baay'ee bareeda dha! 🇪🇹" }]
+        });
+        let myFollowers = loadData(KEYS.FOLLOWERS, 240);
+        let myCoins = loadData(KEYS.COINS, 5000);
+        let giftsLog = loadData(KEYS.GIFTS_LOG, []);
+        let activeWarning = loadData(KEYS.WARNING, null);
+        let reportsQueue = loadData(KEYS.REPORTS, [
+            { id: 1, target: "@sample_user_01", reason: "Abusive live chat comment", status: "Pending" }
+        ]);
+        let managedUsers = loadData(KEYS.USERS, [
+            { handle: "@soranet_creator", followers: 240, status: "Active", warnDays: 0 },
+            { handle: "@oromia_heritage", followers: 14500, status: "Verified Creator", warnDays: 0 },
+            { handle: "@nashiida_galma", followers: 9800, status: "Verified Creator", warnDays: 0 },
+            { handle: "@bad_actor_demo", followers: 50, status: "Active", warnDays: 0 }
+        ]);
+
+        // --- 3. SAFETY & RULE ENFORCEMENT ---
+        function violatesSafetyRules(text) {
+            const lower = (text || "").toLowerCase();
+            return blockedWords.some(bad => lower.includes(bad));
+        }
+
+        function issueSevenDayWarning(reasonText) {
+            activeWarning = {
+                reason: reasonText || "Seera SoraNet (arrabsoo, jechoota badoo, ykn qabiyyee dhorkame) cabsuu keessaniif akeekkachiisi guyyoota 7 (Torbaan 1) kennameera.",
+                days: 7,
+                issuedAt: new Date().toLocaleDateString()
+            };
+            saveData(KEYS.WARNING, activeWarning);
+            renderWarningBanner();
+            showToast("⚠️ 7-Day Warning (Akeekkachiisa Torbaan 1) issued!");
+        }
+
+        function renderWarningBanner() {
+            const banner = document.getElementById('userWarningBanner');
+            const statusEl = document.getElementById('settingsWarningStatus');
+            if (activeWarning && activeWarning.days > 0) {
+                banner.classList.remove('hidden');
+                document.getElementById('userWarningReason').textContent = activeWarning.reason;
+                if (statusEl) {
+                    statusEl.textContent = "7-Day Warning ⚠️";
+                    statusEl.className = "text-xl font-extrabold text-amber-400 mt-1";
+                }
+            } else {
+                banner.classList.add('hidden');
+                if (statusEl) {
+                    statusEl.textContent = "Clean ✓";
+                    statusEl.className = "text-xl font-extrabold text-emerald-400 mt-1";
+                }
+            }
+        }
+
+        // --- 4. NAVIGATION & LANGUAGE ---
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tab}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.desk-nav').forEach(btn => {
+                btn.classList.remove('bg-sora-elevated', 'text-white', 'font-semibold');
+                btn.classList.add('text-zinc-400');
+            });
+            const dBtn = document.getElementById(`desk-${tab}`);
+            if (dBtn) {
+                dBtn.classList.add('bg-sora-elevated', 'text-white', 'font-semibold');
+                dBtn.classList.remove('text-zinc-400');
+            }
+
+            document.querySelectorAll('.mob-nav').forEach(btn => {
+                btn.classList.remove('text-rose-500');
+                btn.classList.add('text-zinc-400');
+            });
+            const mBtn = document.getElementById(`mob-${tab}`);
+            if (mBtn) {
+                mBtn.classList.add('text-rose-500');
+                mBtn.classList.remove('text-zinc-400');
+            }
+
+            if (tab === 'foryou') renderForYouFeed();
+            if (tab === 'profile' || tab === 'settings') refreshStatsUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePrimaryLanguage() {
+            primaryLang = primaryLang === 'om' ? 'en' : 'om';
+            document.getElementById('langToggleLabel').textContent = primaryLang === 'om' ? 'Afaan Oromoo' : 'English';
+            document.getElementById('globalLangDropdown').value = primaryLang;
+            applyDict();
+            showToast(primaryLang === 'om' ? "Afaan gara Afaan Oromootti jijjiirameera!" : "Switched to English!");
+        }
+
+        function handleGlobalLanguage(code) {
+            if (code === 'om' || code === 'en') {
+                primaryLang = code;
+                document.getElementById('langToggleLabel').textContent = code === 'om' ? 'Afaan Oromoo' : 'English';
+                applyDict();
+            }
+            showToast(`Language active: ${code.toUpperCase()}`);
+        }
+
+        function applyDict() {
+            const strings = dict[primaryLang] || dict.om;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (strings[k]) el.textContent = strings[k];
+            });
+        }
+
+        // --- 5. HOME FEED & FOR YOU / FOLLOWING ---
+        function setHomeFilter(type, btn) {
+            homeFilter = type;
+            document.querySelectorAll('.home-pill').forEach(b => {
+                b.classList.remove('bg-white', 'text-black', 'font-bold');
+                b.classList.add('bg-sora-elevated', 'text-zinc-200', 'font-semibold');
+            });
+            btn.classList.remove('bg-sora-elevated', 'text-zinc-200', 'font-semibold');
+            btn.classList.add('bg-white', 'text-black', 'font-bold');
+            renderHomeFeed();
+        }
+
+        function syncSearch(val) {
+            searchQuery = val.toLowerCase().trim();
+            const dInput = document.getElementById('desktopSearchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (dInput && dInput.value.toLowerCase() !== searchQuery) dInput.value = val;
+            if (mInput && mInput.value.toLowerCase() !== searchQuery) mInput.value = val;
+            renderHomeFeed();
+        }
+
+        function typeBadgeText(type) {
+            const map = {
+                short: "⚡ Short (60s–2m)",
+                long24h: "⏱️ Long 24H",
+                music: "🎵 Music",
+                nasheed: "🌙 Nasheed",
+                photo: "🖼️ Photo"
+            };
+            return map[type] || "🎬 Media";
+        }
+
+        function renderHomeFeed() {
+            const grid = document.getElementById('homeFeedGrid');
+            const items = mediaList.filter(m => {
+                const matchesFilter =
+                    homeFilter === 'all' ||
+                    (homeFilter === 'viral' && m.viral) ||
+                    m.type === homeFilter;
+                const matchesSearch =
+                    !searchQuery ||
+                    m.title.toLowerCase().includes(searchQuery) ||
+                    m.creator.toLowerCase().includes(searchQuery) ||
+                    m.type.toLowerCase().includes(searchQuery);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-400 text-sm">Qabiyyeen barbaadde hin argamne.</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(m => `
+                <div onclick="openMediaViewer(${m.id})" class="cursor-pointer group bg-sora-card border border-sora-border hover:border-zinc-700 rounded-2xl overflow-hidden flex flex-col transition ${m.viral ? 'viral-card' : ''}">
+                    <div class="relative aspect-video bg-zinc-900 overflow-hidden">
+                        <img src="${m.thumb}" alt="${m.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/640x360/18181b/f43f5e?text=SoraNet'">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 text-[11px] font-extrabold text-white">${m.duration}</span>
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 border border-white/10 text-[10px] font-bold text-zinc-100">${typeBadgeText(m.type)}</span>
+                        ${m.viral ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">🔥 VIRAL</span>` : ''}
+                    </div>
+                    <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-white line-clamp-2 group-hover:text-rose-400 transition">${m.title}</h3>
+                            <p class="text-xs text-zinc-400 mt-1">${m.creator} • <span class="text-zinc-500">${m.views}</span></p>
+                        </div>
+                        <p class="text-[11px] text-indigo-300 truncate">${m.sound}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setForYouMode(mode, btn) {
+            forYouMode = mode;
+            document.querySelectorAll('.fy-mode-btn').forEach(b => {
+                b.classList.remove('bg-rose-600', 'text-white', 'font-extrabold');
+                b.classList.add('text-zinc-400', 'font-bold');
+            });
+            btn.classList.remove('text-zinc-400', 'font-bold');
+            btn.classList.add('bg-rose-600', 'text-white', 'font-extrabold');
+            renderForYouFeed();
+        }
+
+        function renderForYouFeed() {
+            document.getElementById('followingCountBadge').textContent = followingList.length;
+            const list = document.getElementById('forYouStreamList');
+            const rows = forYouMode === 'following'
+                ? mediaList.filter(m => followingList.includes(m.creator))
+                : [...mediaList].sort((a, b) => (b.viral ? 1 : 0) - (a.viral ? 1 : 0));
+
+            if (rows.length === 0) {
+                list.innerHTML = `<div class="bg-sora-card border border-sora-border rounded-2xl p-8 text-center text-xs text-zinc-400">Hordoftoota (Following) keessan irraa viidiyoon hin jiru. Creator tokko Follow godhaa!</div>`;
+                return;
+            }
+
+            list.innerHTML = rows.map(m => {
+                const isF = followingList.includes(m.creator);
+                return `
+                    <div class="bg-sora-card border border-sora-border rounded-2xl overflow-hidden">
+                        <div class="p-3.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-rose-600 to-indigo-600 flex items-center justify-center text-xs font-extrabold">${m.creator.replace('@','').substring(0,2).toUpperCase()}</div>
+                                <div>
+                                    <p class="text-xs font-extrabold text-white">${m.creator}</p>
+                                    <p class="text-[10px] text-zinc-400">${typeBadgeText(m.type)} • ${m.duration}</p>
+                                </div>
+                            </div>
+                            <button onclick="quickToggleFollow('${m.creator}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${isF ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/40' : 'bg-rose-600 text-white'}">
+                                ${isF ? 'Following ✓' : 'Follow'}
+                            </button>
+                        </div>
+                        <div onclick="openMediaViewer(${m.id})" class="relative aspect-video bg-black cursor-pointer">
+                            <img src="${m.thumb}" alt="${m.title}" class="w-full h-full object-cover opacity-85">
+                            ${m.viral ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">🔥 Trending / Viral</span>` : ''}
+                        </div>
+                        <div class="p-3.5 space-y-2">
+                            <h3 class="text-sm font-bold text-white">${m.title}</h3>
+                            <p class="text-[11px] text-indigo-300">${m.sound}</p>
+                            <div class="flex items-center justify-between pt-2 border-t border-sora-border text-xs">
+                                <button onclick="openMediaViewer(${m.id})" class="font-bold text-zinc-200 hover:text-rose-400">👍 Like & 💬 Comment</button>
+                                <button onclick="quickRepost(${m.id})" class="font-bold text-emerald-400">🔁 Repost</button>
+                                <button onclick="copyLinkById(${m.id})" class="font-bold text-indigo-400">🔗 Copy Link</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function quickToggleFollow(creatorHandle) {
+            if (followingList.includes(creatorHandle)) {
+                followingList = followingList.filter(x => x !== creatorHandle);
+                showToast(`${creatorHandle} unfollowed`);
+            } else {
+                followingList.push(creatorHandle);
+                showToast(`${creatorHandle} followed / subscribed ✓`);
+            }
+            saveData(KEYS.FOLLOWING, followingList);
+            renderForYouFeed();
+            refreshStatsUI();
+        }
+
+        function quickRepost(id) {
+            if (!repostedIds.includes(id)) {
+                repostedIds.push(id);
+                saveData(KEYS.REPOSTS, repostedIds);
+            }
+            showToast("Reposted to your profile! 🔁");
+        }
+
+        function copyLinkById(id) {
+            const url = `https://soranet.app/media/${id}`;
+            const inp = document.createElement('input');
+            inp.value = url;
+            document.body.appendChild(inp);
+            inp.select();
+            document.execCommand('copy');
+            document.body.removeChild(inp);
+            showToast(`Copied Link: ${url}`);
+        }
+
+        // --- 6. UPLOAD / CREATE WITH FAVORITE MUSIC & DURATION ---
+        function openUploadModal() {
+            mediaRecordedFlag = false;
+            document.getElementById('selectedMediaLabel').textContent = "Ready to record or upload (Safe Filter ON)";
+            document.getElementById('uploadModal').classList.remove('hidden');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.add('hidden');
+        }
+
+        function autoSelectDurationByType() {
+            const t = document.getElementById('postTypeSelect').value;
+            const dSel = document.getElementById('postDurationSelect');
+            if (t === 'short') dSel.value = "01:00";
+            else if (t === 'long24h') dSel.value = "24:00:00";
+            else if (t === 'music' || t === 'nasheed') dSel.value = "05:30";
+            else if (t === 'photo') dSel.value = "PHOTO";
+        }
+
+        function simulateCameraCapture() {
+            mediaRecordedFlag = true;
+            document.getElementById('selectedMediaLabel').textContent = "Captured / Selected media file ✓";
+            showToast("Camera / Gallery media attached!");
+        }
+
+        function handlePublishPost(e) {
+            e.preventDefault();
+            const title = document.getElementById('postTitleInput').value.trim();
+            const type = document.getElementById('postTypeSelect').value;
+            const duration = document.getElementById('postDurationSelect').value;
+            const sound = document.getElementById('postSoundSelect').value;
+            const viral = document.getElementById('postViralCheck').checked;
+
+            if (violatesSafetyRules(title)) {
+                issueSevenDayWarning("Qabiyyee seeraan ala ta'e (arrabsoo/jechoota badoo/qullaa) maxxansuu yaaluu keessaniif Warning Torbaan 1 kennameera.");
+                closeUploadModal();
+                return;
+            }
+
+            const newItem = {
+                id: Date.now(),
+                title,
+                creator: "@soranet_creator",
+                type,
+                duration,
+                sound,
+                views: "1 view",
+                likes: 1,
+                viral,
+                thumb: type === 'nasheed'
+                    ? "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80"
+                    : type === 'music'
+                    ? "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80"
+                    : "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+            };
+
+            mediaList.unshift(newItem);
+            saveData(KEYS.MEDIA, mediaList);
+            document.getElementById('postTitleInput').value = '';
+            closeUploadModal();
+            switchTab('home');
+            renderHomeFeed();
+            refreshStatsUI();
+            showToast("Published on SoraNet! 🎉");
+        }
+
+        // --- 7. MEDIA VIEWER MODAL ---
+        function openMediaViewer(id) {
+            activeMedia = mediaList.find(m => m.id === id);
+            if (!activeMedia) return;
+
+            document.getElementById('viewerBadge').textContent = `${typeBadgeText(activeMedia.type)} • ${activeMedia.duration}`;
+            document.getElementById('viewerThumb').src = activeMedia.thumb;
+            document.getElementById('viewerDurationPill').textContent = activeMedia.duration;
+            document.getElementById('viewerTitle').textContent = activeMedia.title;
+            document.getElementById('viewerSubInfo').textContent = `${activeMedia.creator} • ${activeMedia.sound} • ${activeMedia.views}`;
+
+            const liked = likedIds.includes(activeMedia.id);
+            document.getElementById('viewerLikeNum').textContent = (activeMedia.likes + (liked ? 1 : 0)).toLocaleString();
+
+            const isF = followingList.includes(activeMedia.creator);
+            const fBtn = document.getElementById('viewerFollowBtn');
+            fBtn.textContent = isF ? "Following / Subscribed ✓" : "Follow / Subscribe";
+
+            renderViewerComments();
+            document.getElementById('mediaViewerModal').classList.remove('hidden');
+        }
+
+        function closeMediaViewer() {
+            document.getElementById('mediaViewerModal').classList.add('hidden');
+        }
+
+        function toggleViewerLike() {
+            if (!activeMedia) return;
+            const idx = likedIds.indexOf(activeMedia.id);
+            if (idx === -1) {
+                likedIds.push(activeMedia.id);
+                showToast("Liked 👍");
+            } else {
+                likedIds.splice(idx, 1);
+            }
+            saveData(KEYS.LIKES, likedIds);
+            const liked = likedIds.includes(activeMedia.id);
+            document.getElementById('viewerLikeNum').textContent = (activeMedia.likes + (liked ? 1 : 0)).toLocaleString();
+        }
+
+        function toggleViewerFollow() {
+            if (!activeMedia) return;
+            quickToggleFollow(activeMedia.creator);
+            const isF = followingList.includes(activeMedia.creator);
+            document.getElementById('viewerFollowBtn').textContent = isF ? "Following / Subscribed ✓" : "Follow / Subscribe";
+        }
+
+        function repostViewerMedia() {
+            if (!activeMedia) return;
+            quickRepost(activeMedia.id);
+        }
+
+        function copyViewerLink() {
+            if (!activeMedia) return;
+            copyLinkById(activeMedia.id);
+        }
+
+        function shareViewerMedia() {
+            showToast("Shared to WhatsApp, Telegram & Social! 📤");
+        }
+
+        function renderViewerComments() {
+            const list = document.getElementById('viewerCommentsList');
+            const arr = commentsMap[activeMedia.id] || [];
+            list.innerHTML = arr.map(c => `
+                <div class="p-2 rounded-xl bg-sora-elevated border border-sora-border">
+                    <span class="font-bold text-rose-400">${c.author}:</span> <span class="text-zinc-200">${c.text}</span>
+                </div>
+            `).join('');
+        }
+
+        function addViewerComment() {
+            if (!activeMedia) return;
+            const inp = document.getElementById('viewerCommentInput');
+            const txt = inp.value.trim();
+            if (!txt) return;
+            if (violatesSafetyRules(txt)) {
+                issueSevenDayWarning("Comment keessan irratti jechoota dhorkaman/arrabsoo fayyadamuu keessaniif Warning Torbaan 1 kennameera.");
+                inp.value = '';
+                return;
+            }
+            if (!commentsMap[activeMedia.id]) commentsMap[activeMedia.id] = [];
+            commentsMap[activeMedia.id].unshift({ author: "@soranet_creator", text: txt });
+            saveData(KEYS.COMMENTS, commentsMap);
+            inp.value = '';
+            renderViewerComments();
+            showToast("Comment posted 💬");
+        }
+
+        function reportCurrentMedia() {
+            if (!activeMedia) return;
+            reportsQueue.unshift({
+                id: Date.now(),
+                target: activeMedia.creator,
+                reason: `Reported post: "${activeMedia.title.substring(0, 35)}..."`,
+                status: "Pending"
+            });
+            saveData(KEYS.REPORTS, reportsQueue);
+            renderOwnerVaultLists();
+            showToast("🚩 Reported to SoraNet Owner Vault!");
+        }
+
+        // --- 8. LIVE STREAMING (1,000 FOLLOWERS RULE + GIFTS + CHAT) ---
+        function updateLiveRequirementUI() {
+            document.getElementById('currentFollowerCountDisplay').textContent = myFollowers.toLocaleString();
+            const badge = document.getElementById('liveUnlockStatusBadge');
+            const btn = document.getElementById('goLiveActionBtn');
+            if (myFollowers >= 1000) {
+                badge.textContent = "Unlocked (1,000+ ✓)";
+                badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold";
+                btn.className = "px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition";
+            } else {
+                badge.textContent = "Locked (< 1,000)";
+                badge.className = "px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold";
+            }
+        }
+
+        function boostFollowersDemo() {
+            myFollowers += 800;
+            saveData(KEYS.FOLLOWERS, myFollowers);
+            updateLiveRequirementUI();
+            refreshStatsUI();
+            showToast(`+800 Followers added! Total: ${myFollowers.toLocaleString()}`);
+        }
+
+        function tryGoLive() {
+            if (myFollowers < 1000) {
+                showToast(`Live seenuuf Follow/Subscribe 1,000 barbaachisa! Amma ${myFollowers} qabdu.`);
+                return;
+            }
+            document.getElementById('activeLiveStreamTitle').textContent = "🔴 YOU ARE LIVE ON SORANET (1,000+ Followers Unlocked!)";
+            document.getElementById('liveChannelTitleBadge').innerHTML = `Your Live Room • 👁️ <span id="liveViewersNum">18,451</span>`;
+            showToast("🎉 Live stream started successfully!");
+        }
+
+        function followHostLive() {
+            const btn = document.getElementById('liveHostFollowBtn');
+            btn.textContent = btn.textContent.includes('✓') ? "Follow Host" : "Following Host ✓";
+            showToast("Host status updated!");
+        }
+
+        function sendGiftInLive(giftName, cost) {
+            if (myCoins < cost) {
+                showToast("Gift Coins hin ga'u! Settings keessatti ilaalaa.");
+                return;
+            }
+            myCoins -= cost;
+            saveData(KEYS.COINS, myCoins);
+            giftsLog.unshift({ gift: giftName, coins: cost, time: new Date().toLocaleTimeString() });
+            saveData(KEYS.GIFTS_LOG, giftsLog);
+
+            const box = document.getElementById('liveChatBox');
+            const div = document.createElement('div');
+            div.className = "p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/40 font-bold text-amber-200";
+            div.textContent = `🎁 @soranet_creator sent ${giftName} (-${cost} Coins)`;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+
+            refreshStatsUI();
+            showToast(`Sent ${giftName} (${cost} Coins) — Saved in Settings!`);
+        }
+
+        function submitLiveChat(e) {
+            e.preventDefault();
+            const inp = document.getElementById('liveChatInput');
+            const msg = inp.value.trim();
+            if (!msg) return;
+            if (violatesSafetyRules(msg)) {
+                issueSevenDayWarning("Live chat irratti jechoota badoo/arrabsoo fayyadamuu keessaniif Warning Torbaan 1 kennameera.");
+                inp.value = '';
+                return;
+            }
+            const box = document.getElementById('liveChatBox');
+            const div = document.createElement('div');
+            div.className = "p-2.5 rounded-xl bg-rose-950/30 border border-rose-500/30";
+            div.innerHTML = `<span class="font-bold text-emerald-400">@soranet_creator:</span> <span class="text-white">${msg}</span>`;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            inp.value = '';
+        }
+
+        // --- 9. INBOX DIRECT CHAT ---
+        function sendDirectChat(e) {
+            e.preventDefault();
+            const inp = document.getElementById('directChatInput');
+            const txt = inp.value.trim();
+            if (!txt) return;
+            if (violatesSafetyRules(txt)) {
+                issueSevenDayWarning("Ergaa keessan irratti jechoota dhorkaman barreessuu keessaniif Warning Torbaan 1 kennameera.");
+                inp.value = '';
+                return;
+            }
+            const feed = document.getElementById('directChatFeed');
+            const div = document.createElement('div');
+            div.className = "ml-auto bg-indigo-600/30 border border-indigo-500/40 p-3 rounded-2xl max-w-md text-right";
+            div.innerHTML = `<p class="font-bold text-indigo-300 mb-0.5">@soranet_creator</p><p class="text-white">${txt}</p>`;
+            feed.appendChild(div);
+            feed.scrollTop = feed.scrollHeight;
+            inp.value = '';
+        }
+
+        // --- 10. CREATOR VIEW EARNINGS & PAYOUTS (ETHIOPIA + GLOBAL) ---
+        const payoutsByCountry = {
+            ET: [
+                { name: "Telebirr", sub: "Ethiopia Mobile Money", tag: "Instant 🇪🇹" },
+                { name: "E-birr", sub: "Ethiopia Digital Wallet", tag: "Active 🇪🇹" },
+                { name: "CBE (Commercial Bank)", sub: "All ET Banks Supported", tag: "Bank" },
+                { name: "Awash / Dashen / Abyssinia", sub: "Ethiopian Bank Transfer", tag: "All Banks" }
+            ],
+            US: [
+                { name: "ACH Direct Deposit", sub: "USA Banks (USD)", tag: "0% Fee 🇺🇸" },
+                { name: "PayPal USA", sub: "Instant Creator Payout", tag: "Active" },
+                { name: "Stripe Connect", sub: "Global Partner", tag: "Verified" },
+                { name: "Wire Transfer", sub: "US Bank Wire", tag: "Bank" }
+            ],
+            CA: [
+                { name: "Interac e-Transfer", sub: "Canada Banks (CAD)", tag: "Instant 🇨🇦" },
+                { name: "EFT Deposit", sub: "RBC / TD / Scotiabank", tag: "Verified" },
+                { name: "Wise Canada", sub: "Multi-Currency", tag: "Low Fee" },
+                { name: "PayPal Canada", sub: "CAD / USD", tag: "Active" }
+            ],
+            UK: [
+                { name: "Faster Payments", sub: "UK Bank Account (GBP)", tag: "Instant 🇬🇧" },
+                { name: "Wise UK", sub: "GBP / EUR / USD", tag: "Active" },
+                { name: "PayPal UK", sub: "Creator Wallet", tag: "Verified" },
+                { name: "Revolut / Monzo", sub: "Direct Transfer", tag: "Fast" }
+            ],
+            AF: [
+                { name: "M-Pesa", sub: "Africa Mobile Wallet", tag: "Active 🌍" },
+                { name: "Flutterwave", sub: "Pan-African Payout", tag: "Verified" },
+                { name: "Payoneer", sub: "Global Creators", tag: "Worldwide" },
+                { name: "Global Bank / Card", sub: "International Transfer", tag: "Active" }
+            ]
+        };
+
+        function updateCreatorViewEarnings() {
+            const views = parseInt(document.getElementById('simViewsSlider')?.value || 330000, 10);
+            document.getElementById('simViewsVal').textContent = views.toLocaleString();
+            const etb = Math.round((views / 1000) * 195);
+            const usd = ((views / 1000) * 1.5).toFixed(2);
+            document.getElementById('creatorEarnedETB').textContent = `${etb.toLocaleString()} ETB`;
+            document.getElementById('creatorEarnedUSD').textContent = `$${usd} USD`;
+            document.getElementById('settingsBalanceETB').textContent = `${etb.toLocaleString()} ETB`;
+        }
+
+        function renderPayoutOptions() {
+            const code = document.getElementById('payoutRegionSelect')?.value || 'ET';
+            const list = payoutsByCountry[code] || payoutsByCountry.ET;
+            document.getElementById('payoutCardsContainer').innerHTML = list.map((p, idx) => `
+                <div onclick="selectPayoutOption(this, '${p.name}')" class="p-card cursor-pointer p-3.5 rounded-xl bg-sora-elevated border ${idx === 0 ? 'border-emerald-500 ring-1 ring-emerald-500/40' : 'border-sora-border'} hover:border-zinc-600 transition">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-xs font-extrabold text-white">${p.name}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-black/50 text-emerald-400 font-bold">${p.tag}</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 mt-1">${p.sub}</p>
+                </div>
+            `).join('');
+        }
+
+        function selectPayoutOption(el, name) {
+            document.querySelectorAll('.p-card').forEach(c => c.classList.remove('border-emerald-500', 'ring-1', 'ring-emerald-500/40'));
+            el.classList.add('border-emerald-500', 'ring-1', 'ring-emerald-500/40');
+            showToast(`Selected payout method: ${name}`);
+        }
+
+        function submitPayoutRequest() {
+            const dest = document.getElementById('payoutDestinationInput').value.trim();
+            if (!dest) {
+                showToast("Maaloo lakkoofsa Telebirr / E-birr / Account Baankii galchi!");
+                return;
+            }
+            showToast(`Payout request submitted to (${dest}) ✓`);
+            document.getElementById('payoutDestinationInput').value = '';
+        }
+
+        // --- 11. OWNER-ONLY SECRET ADMIN VAULT ---
+        function openOwnerVaultModal() {
+            document.getElementById('ownerVaultModal').classList.remove('hidden');
+        }
+
+        function closeOwnerVaultModal() {
+            document.getElementById('ownerVaultModal').classList.add('hidden');
+        }
+
+        function unlockOwnerVault() {
+            document.getElementById('ownerPinGate').classList.add('hidden');
+            document.getElementById('ownerVaultContent').classList.remove('hidden');
+            renderOwnerVaultLists();
+            showToast("🔓 SoraNet Owner Vault unlocked (Abbaa Appii Qofaaf)");
+        }
+
+        function renderOwnerVaultLists() {
+            document.getElementById('ownerUsersControlList').innerHTML = managedUsers.map((u, i) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-sora-elevated border border-sora-border text-xs">
+                    <div>
+                        <span class="font-extrabold text-white">${u.handle}</span>
+                        <span class="text-zinc-400 ml-2">Followers: ${u.followers.toLocaleString()}</span>
+                        <span class="ml-2 px-2 py-0.5 rounded ${u.status === 'Banned' ? 'bg-rose-600 text-white' : 'bg-emerald-500/20 text-emerald-300'} text-[10px] font-bold">${u.status}</span>
+                        ${u.warnDays > 0 ? `<span class="ml-1 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">⚠️ ${u.warnDays}-Day Warning</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="ownerWarn7Days(${i})" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">⚠️ 7-Day Warn</button>
+                        <button onclick="ownerToggleBan(${i})" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">${u.status === 'Banned' ? 'Unban' : 'Ban'}</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('ownerReportsList').innerHTML = reportsQueue.length
+                ? reportsQueue.map((r, i) => `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-sora-elevated border border-rose-500/30">
+                        <div>
+                            <p class="font-bold text-white">${r.target} — <span class="text-rose-300">${r.reason}</span></p>
+                            <p class="text-[10px] text-zinc-400">Status: ${r.status}</p>
+                        </div>
+                        <button onclick="resolveReport(${i})" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">Resolve ✓</button>
+                    </div>
+                `).join('')
+                : `<p class="text-zinc-500">No pending reports.</p>`;
+        }
+
+        function ownerWarn7Days(idx) {
+            managedUsers[idx].warnDays = 7;
+            saveData(KEYS.USERS, managedUsers);
+            if (managedUsers[idx].handle === "@soranet_creator") {
+                issueSevenDayWarning("Abbaa SoraNet irraa akeekkachiisi guyyoota 7 (Torbaan 1) isiniif kennameera.");
+            }
+            renderOwnerVaultLists();
+            showToast(`Issued 7-Day Warning to ${managedUsers[idx].handle}`);
+        }
+
+        function ownerToggleBan(idx) {
+            managedUsers[idx].status = managedUsers[idx].status === "Banned" ? "Active" : "Banned";
+            saveData(KEYS.USERS, managedUsers);
+            renderOwnerVaultLists();
+            showToast(`${managedUsers[idx].handle} -> ${managedUsers[idx].status}`);
+        }
+
+        function resolveReport(idx) {
+            reportsQueue.splice(idx, 1);
+            saveData(KEYS.REPORTS, reportsQueue);
+            renderOwnerVaultLists();
+            showToast("Report resolved ✓");
+        }
+
+        // --- 12. STATS & TOAST HELPERS ---
+        function refreshStatsUI() {
+            document.getElementById('profileFollowersStat').textContent = myFollowers.toLocaleString();
+            document.getElementById('profileFollowingStat').textContent = followingList.length;
+            document.getElementById('profilePostsStat').textContent = mediaList.length;
+            document.getElementById('followingCountBadge').textContent = followingList.length;
+            document.getElementById('giftCoinsBalanceLabel').textContent = `Coins Balance: ${myCoins.toLocaleString()}`;
+            document.getElementById('settingsCoinsSummary').textContent = `${myCoins.toLocaleString()} Gift Coins`;
+            document.getElementById('settingsGiftsCount').textContent = `${giftsLog.length} Gifts`;
+
+            const logEl = document.getElementById('settingsGiftsLog');
+            if (giftsLog.length > 0) {
+                logEl.innerHTML = giftsLog.map(g => `
+                    <div class="p-2.5 rounded-xl bg-sora-elevated border border-sora-border flex justify-between">
+                        <span>${g.gift} (${g.coins} Coins)</span>
+                        <span class="text-zinc-400">${g.time}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- 13. INITIALIZE ON LOAD ---
+        window.onload = function () {
+            if (window.Telegram && window.Telegram.WebApp) {
+                document.getElementById('envBadge').textContent = "Telegram Mini App";
+            }
+            applyDict();
+            renderWarningBanner();
+            renderHomeFeed();
+            renderForYouFeed();
+            updateLiveRequirementUI();
+            updateCreatorViewEarnings();
+            renderPayoutOptions();
+            refreshStatsUI();
+        };
+    </script>
+</body>
+</html>
