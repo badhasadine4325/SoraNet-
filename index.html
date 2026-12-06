@@ -30,10 +30,10 @@
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
-        /* Smooth mobile & Telegram WebApp styling */
+        /* Mobile-first, Chrome, and Telegram WebApp styling */
         html, body {
             background-color: #09090b;
             color: #f4f4f5;
@@ -48,7 +48,7 @@
             scrollbar-width: none;
         }
         .glass {
-            background: rgba(18, 18, 23, 0.86);
+            background: rgba(18, 18, 23, 0.88);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
@@ -71,11 +71,10 @@
 <body class="bg-sora-dark text-zinc-100 font-sans antialiased selection:bg-rose-500 selection:text-white">
 
     <!-- ===================================================================== -->
-    <!-- 1. MANDATORY AUTHENTICATION GATE (LOGIN / SIGN UP + DEMO LOGIN)       -->
+    <!-- 1. MANDATORY AUTHENTICATION GATE (SIGN UP / LOG IN WITH USERNAME & CODE) -->
     <!-- ===================================================================== -->
     <div id="authGateScreen" class="fixed inset-0 z-50 bg-sora-dark overflow-y-auto flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-sora-card border border-sora-border rounded-3xl p-6 shadow-2xl space-y-5 my-auto">
-            <!-- Brand Header -->
             <div class="text-center space-y-2">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-rose-600 via-pink-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-rose-600/30">
                     <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -84,39 +83,39 @@
                 </div>
                 <h1 class="text-2xl font-black tracking-tight text-white">SoraNet</h1>
                 <p id="authSubtitle" class="text-xs text-zinc-400">
-                    Username fi Secret Code mataa keetii uummadhu ykn seeni — iPhone, Samsung & Telegram WebApp.
+                    Create your own Username & Secret Code or Log In before entering SoraNet or posting.
                 </p>
             </div>
 
-            <!-- Switcher: Sign Up vs Log In -->
+            <!-- Mode Switcher -->
             <div class="grid grid-cols-2 bg-sora-elevated p-1 rounded-2xl border border-sora-border">
                 <button type="button" id="authTabSignup" onclick="switchAuthMode('signup')" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition">
-                    Sign Up (Haaraa)
+                    Sign Up (New)
                 </button>
                 <button type="button" id="authTabLogin" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-zinc-400 hover:text-white text-xs font-bold transition">
-                    Log In (Seeni)
+                    Log In
                 </button>
             </div>
 
             <!-- Sign Up Form -->
             <form id="signupForm" onsubmit="handleSignUp(event)" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-zinc-300 mb-1">Maqaa Guutuu / Full Name *</label>
-                    <input type="text" id="signupFullName" required placeholder="Fkn: Caalaa Bultii"
+                    <label class="block text-xs font-bold text-zinc-300 mb-1">Full Name / Maqaa Guutuu *</label>
+                    <input type="text" id="signupFullName" required placeholder="e.g., SoraNet Member"
                         class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-zinc-300 mb-1">@username *</label>
-                    <input type="text" id="signupUsername" required placeholder="Fkn: @caalaa_sora"
+                    <label class="block text-xs font-bold text-zinc-300 mb-1">Unique @username *</label>
+                    <input type="text" id="signupUsername" required placeholder="e.g., @your_username"
                         class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-zinc-300 mb-1">Secret Code / Password *</label>
-                    <input type="password" id="signupSecretCode" required minlength="4" placeholder="Code iccitii kee (4+ characters)"
+                    <input type="password" id="signupSecretCode" required minlength="4" placeholder="Create your secret code (4+ chars)"
                         class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-600 hover:opacity-95 text-white text-sm font-extrabold shadow-lg transition">
-                    Create SoraNet Account & Enter
+                    Create Account & Enter SoraNet
                 </button>
             </form>
 
@@ -124,12 +123,12 @@
             <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3 hidden">
                 <div>
                     <label class="block text-xs font-bold text-zinc-300 mb-1">@username *</label>
-                    <input type="text" id="loginUsername" required placeholder="@username kee galchi"
+                    <input type="text" id="loginUsername" required placeholder="Enter your @username"
                         class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-zinc-300 mb-1">Secret Code / Password *</label>
-                    <input type="password" id="loginSecretCode" required placeholder="Secret Code kee galchi"
+                    <input type="password" id="loginSecretCode" required placeholder="Enter your Secret Code"
                         class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold shadow-lg transition">
@@ -137,22 +136,18 @@
                 </button>
             </form>
 
-            <!-- Quick Demo Login for Testing -->
-            <div class="pt-3 border-t border-sora-border flex items-center justify-between gap-2">
-                <span class="text-[11px] text-zinc-400">Quick test mode:</span>
-                <button type="button" onclick="quickDemoLogin()" class="px-3.5 py-1.5 rounded-xl bg-sora-elevated hover:bg-zinc-800 border border-indigo-500/40 text-indigo-300 text-xs font-bold transition">
-                    ⚡ Quick Demo Login (@soranet_creator)
-                </button>
-            </div>
+            <p class="text-[11px] text-center text-zinc-500">
+                New accounts start strictly with 0 Followers & 0 Following. Real follows grow up to 100B.
+            </p>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 2. MAIN APP WRAPPER (UNLOCKED AFTER SIGN UP / LOG IN)                -->
+    <!-- 2. MAIN APPLICATION SHELL (UNLOCKED AFTER SIGN UP / LOG IN)           -->
     <!-- ===================================================================== -->
     <div id="mainAppShell" class="hidden min-h-screen flex flex-col">
 
-        <!-- 7-Day Warning Banner (When active) -->
+        <!-- 7-Day Rule Warning Banner -->
         <div id="warningBanner" class="hidden fixed top-14 left-0 right-0 z-30 mx-3 mt-1 p-3 rounded-2xl bg-amber-950/95 border border-amber-500/60 flex items-center justify-between gap-2 shadow-xl">
             <div class="flex items-center gap-2.5">
                 <span class="text-xl">⚠️</span>
@@ -164,18 +159,17 @@
             <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold shrink-0">7 Days</span>
         </div>
 
-        <!-- ==================== VIEW 1: HOME (TIKTOK FEED + LIVE / 24H / FOLLOWING / FOR YOU) ==================== -->
+        <!-- ==================== VIEW 1: HOME (LIVE | 24H LONG | FOLLOWING | FOR YOU) ==================== -->
         <section id="view-home" class="app-view pb-20">
-            <!-- Top TikTok-style Bar: LIVE | 24H | Following | For You + Search -->
             <header class="fixed top-0 left-0 right-0 z-20 glass border-b border-white/10 px-3 h-14 flex items-center justify-between gap-2">
-                <button type="button" onclick="openLiveFromTopTab()" class="flex items-center gap-1 text-xs font-extrabold text-rose-400 shrink-0 px-2 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20">
+                <button type="button" onclick="openLiveRoom()" class="flex items-center gap-1 text-xs font-extrabold text-rose-400 shrink-0 px-2 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20">
                     <span class="w-2 h-2 rounded-full bg-rose-500 pulse-dot"></span>
                     <span>LIVE</span>
                 </button>
 
                 <div class="flex items-center gap-3 overflow-x-auto no-scrollbar text-xs md:text-sm font-bold">
                     <button type="button" id="topTab-24h" onclick="setHomeTopTab('24h')" class="top-home-tab text-zinc-400 hover:text-white pb-1 border-b-2 border-transparent shrink-0 transition">
-                        24H
+                        24H Long
                     </button>
                     <button type="button" id="topTab-following" onclick="setHomeTopTab('following')" class="top-home-tab text-zinc-400 hover:text-white pb-1 border-b-2 border-transparent shrink-0 transition">
                         Following
@@ -192,11 +186,11 @@
 
             <!-- Collapsible Search Bar -->
             <div id="homeSearchWrap" class="hidden pt-16 px-3 pb-2 bg-sora-dark border-b border-sora-border">
-                <input type="text" id="homeSearchInput" oninput="renderHomeFeed()" placeholder="Search videos, 24H long, music, nasheed, photo, @user..."
+                <input type="text" id="homeSearchInput" oninput="renderHomeFeed()" placeholder="Search uploaded videos, 24H long, music, nasheed, photo, @user..."
                     class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
             </div>
 
-            <!-- Separated Content Space A: '24H LONG' (Long Video, Long Music, Long Nasheed up to 24:00:00) -->
+            <!-- SPACE A: DEDICATED '24H LONG' (Long Video, Long Music, Long Nasheed up to 24:00:00) -->
             <div id="space-24h-long" class="hidden pt-16 px-3 md:px-6 max-w-4xl mx-auto space-y-4">
                 <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/90 via-sora-card to-rose-950/80 border border-indigo-500/30">
                     <div class="flex items-center justify-between gap-2">
@@ -204,9 +198,8 @@
                         <span class="text-[11px] text-emerald-400 font-bold">55% Ad Share</span>
                     </div>
                     <h2 class="text-base md:text-lg font-extrabold text-white mt-1.5">24H Long — Long Video, Long Music & Long Nasheed</h2>
-                    <p class="text-xs text-zinc-300 mt-0.5">Qabiyyee dheeraa hanga sa'aatii 24 (24:00:00) bakka kophaa kana keessatti filadhuutii daawwadhu.</p>
+                    <p class="text-xs text-zinc-300 mt-0.5">Long Video, Long Music, and Long Nasheed (up to 24:00:00) in their dedicated space.</p>
 
-                    <!-- Sub-filters inside 24H Long -->
                     <div class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar">
                         <button type="button" onclick="setLongSubFilter('all_long', this)" class="long-sub-pill px-3 py-1 rounded-full bg-white text-black text-xs font-bold shrink-0">All Long</button>
                         <button type="button" onclick="setLongSubFilter('long_video', this)" class="long-sub-pill px-3 py-1 rounded-full bg-sora-elevated text-zinc-200 text-xs font-semibold shrink-0">🎬 Long Video</button>
@@ -215,14 +208,11 @@
                     </div>
                 </div>
 
-                <div id="longSpaceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="longSpaceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
             </div>
 
-            <!-- Separated Content Space B: 'FOR YOU' Combined Quick/Short Space (Short Video 60s-2m, Photo, Music, Nasheed) -->
+            <!-- SPACE B: COMBINED 'FOR YOU' SHORT & QUICK SPACE (Short Video 60s-2m, Photo, Music, Nasheed) -->
             <div id="space-foryou-quick" class="pt-16 px-3 md:px-6 max-w-3xl mx-auto space-y-4">
-                <!-- Quick Filter Pills for Short Video (60s-2m), Photo, Music, Nasheed -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
                     <button type="button" onclick="setQuickSubFilter('all_quick', this)" class="quick-sub-pill px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold shrink-0">All Quick</button>
                     <button type="button" onclick="setQuickSubFilter('short_video', this)" class="quick-sub-pill px-3.5 py-1.5 rounded-full bg-sora-elevated text-zinc-200 text-xs font-semibold shrink-0">⚡ Short Video (60s–2m)</button>
@@ -231,21 +221,19 @@
                     <button type="button" onclick="setQuickSubFilter('nasheed', this)" class="quick-sub-pill px-3.5 py-1.5 rounded-full bg-sora-elevated text-zinc-200 text-xs font-semibold shrink-0">🌙 Nasheed</button>
                 </div>
 
-                <div id="quickFeedList" class="space-y-5">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="quickFeedList" class="space-y-5"></div>
             </div>
         </section>
 
-        <!-- ==================== VIEW 2: FRIENDS & LIVE ROOM (1,000+ FOLLOWERS RULE) ==================== -->
+        <!-- ==================== VIEW 2: FRIENDS & LIVE ROOM (1,000+ FOLLOWERS GATE) ==================== -->
         <section id="view-friends" class="app-view hidden pt-16 pb-20 px-3 md:px-6 max-w-4xl mx-auto space-y-5">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-lg font-extrabold text-white">Friends & Live Room</h2>
-                    <p class="text-xs text-zinc-400">Hordoftoota kee, hiriyaa, fi Live Streaming (1,000+ followers rule).</p>
+                    <p class="text-xs text-zinc-400">Real members & Live Streaming (1,000+ real followers required).</p>
                 </div>
                 <button type="button" onclick="openSettingsDrawer()" class="px-3 py-1.5 rounded-xl bg-sora-elevated border border-sora-border text-xs font-bold text-rose-400">
-                    ⚙️ Settings
+                    ☰ Menu & Settings
                 </button>
             </div>
 
@@ -256,30 +244,26 @@
                         <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase">Live Gate</span>
                         <span id="liveFollowerGateBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Requires 1,000 Followers</span>
                     </div>
-                    <span class="text-xs font-bold text-white">Your Followers: <strong id="liveMyFollowersCount" class="text-emerald-400">240</strong> / 1,000</span>
+                    <span class="text-xs font-bold text-white">Real Followers: <strong id="liveMyFollowersCount" class="text-emerald-400">0</strong> / 1,000</span>
                 </div>
 
                 <p class="text-xs text-zinc-300">
-                    Live seenuuf Follow / Subscribe <strong>1,000</strong> qabaachuu qabda. Qormaataaf button "+800 Followers" tuqii 1,000+ guutuu yaali.
+                    Going Live requires at least <strong>1,000</strong> real followers. No fake or bot followers exist on SoraNet.
                 </p>
 
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="simulateReach1000Followers()" class="px-3.5 py-2 rounded-xl bg-sora-elevated hover:bg-zinc-800 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
-                        +800 Followers (Reach 1,000+)
-                    </button>
                     <button type="button" onclick="startLiveSession()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">
-                        🔴 Go Live Now
+                        🔴 Go Live
                     </button>
                 </div>
 
-                <!-- Active Live Stream Stage -->
+                <!-- Live Stream Stage -->
                 <div id="liveStagePanel" class="mt-2 rounded-2xl overflow-hidden border border-sora-border bg-black">
-                    <div class="relative aspect-video">
-                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80" alt="Live Stage" class="w-full h-full object-cover opacity-75">
-                        <div class="absolute top-3 left-3 flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-extrabold">LIVE</span>
-                            <span id="liveStageStatusText" class="px-2.5 py-0.5 rounded bg-black/75 text-[11px] text-zinc-200 font-semibold">SoraNet Global Live • Safe Chat ON</span>
-                        </div>
+                    <div class="relative aspect-video bg-zinc-950 flex flex-col items-center justify-center p-4 text-center">
+                        <span class="text-3xl mb-1">📡</span>
+                        <span id="liveStageStatusText" class="px-3 py-1 rounded-full bg-black/80 border border-white/10 text-xs text-zinc-200 font-semibold">
+                            Live Room Ready • Requires 1,000+ Real Followers
+                        </span>
                         <!-- Virtual Gifts Bar -->
                         <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                             <button type="button" onclick="sendLiveGift('🌹 Rose', 50)" class="px-2.5 py-1.5 rounded-xl bg-black/75 border border-white/15 text-xs font-bold text-white shrink-0">🌹 Rose (50)</button>
@@ -292,7 +276,7 @@
                     <!-- Safe Live Chat -->
                     <div class="p-3 bg-sora-card space-y-2">
                         <div id="liveChatMessages" class="max-h-32 overflow-y-auto space-y-1.5 text-xs">
-                            <div class="p-2 rounded-lg bg-sora-elevated"><span class="font-bold text-rose-400">@soranet_host:</span> <span class="text-zinc-200">Welcome to SoraNet Live! Keep chat respectful & safe.</span></div>
+                            <div class="p-2 rounded-lg bg-sora-elevated text-zinc-400">Safe Live Chat active. Respectful messages only.</div>
                         </div>
                         <form onsubmit="handleLiveChatSubmit(event)" class="flex gap-2">
                             <input type="text" id="liveChatInput" placeholder="Write a safe live message..." class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
@@ -302,64 +286,36 @@
                 </div>
             </div>
 
-            <!-- Friends / Creators Directory -->
+            <!-- Real Registered Members Directory (Follow each other genuinely up to 100B) -->
             <div class="bg-sora-card border border-sora-border rounded-2xl p-4 space-y-3">
-                <h3 class="text-sm font-extrabold text-white">Creators & Friends</h3>
-                <div id="friendsListContainer" class="divide-y divide-sora-border">
-                    <!-- Populated via JS -->
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold text-white">Registered SoraNet Members</h3>
+                    <span class="text-[10px] text-zinc-400">0–100B Real Follow</span>
                 </div>
+                <div id="friendsListContainer" class="divide-y divide-sora-border"></div>
             </div>
         </section>
 
-        <!-- ==================== VIEW 3: INBOX (TIKTOK STYLE: STORIES, ACTIVITY, DMs) ==================== -->
+        <!-- ==================== VIEW 3: INBOX (ACTIVE MEMBERS, NOTIFICATIONS & DMs) ==================== -->
         <section id="view-inbox" class="app-view hidden pt-16 pb-20 px-3 md:px-6 max-w-3xl mx-auto space-y-4">
             <div class="flex items-center justify-between">
                 <h2 class="text-lg font-extrabold text-white">Inbox</h2>
                 <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold">Active</span>
             </div>
 
-            <!-- Active Now / Stories Bubbles Row -->
-            <div class="flex items-center gap-3.5 overflow-x-auto no-scrollbar pb-2 border-b border-sora-border">
-                <div class="flex flex-col items-center gap-1 shrink-0">
-                    <div class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-rose-500 to-indigo-500 flex items-center justify-center text-sm font-black text-white">
-                        ME
-                        <span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] flex items-center justify-center border-2 border-sora-dark">+</span>
-                    </div>
-                    <span class="text-[11px] text-zinc-300">Your Story</span>
-                </div>
-                <div class="flex flex-col items-center gap-1 shrink-0">
-                    <div class="relative w-14 h-14 rounded-full bg-zinc-800 border-2 border-emerald-400 flex items-center justify-center text-xs font-bold text-white">
-                        GB
-                        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-sora-dark"></span>
-                    </div>
-                    <span class="text-[11px] text-zinc-400">@gadaa_et</span>
-                </div>
-                <div class="flex flex-col items-center gap-1 shrink-0">
-                    <div class="relative w-14 h-14 rounded-full bg-zinc-800 border-2 border-emerald-400 flex items-center justify-center text-xs font-bold text-white">
-                        NG
-                        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-sora-dark"></span>
-                    </div>
-                    <span class="text-[11px] text-zinc-400">@nashiida</span>
-                </div>
-                <div class="flex flex-col items-center gap-1 shrink-0">
-                    <div class="relative w-14 h-14 rounded-full bg-zinc-800 border-2 border-emerald-400 flex items-center justify-center text-xs font-bold text-white">
-                        US
-                        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-sora-dark"></span>
-                    </div>
-                    <span class="text-[11px] text-zinc-400">@maya_usa</span>
-                </div>
-            </div>
+            <!-- Active Registered Users Bubbles -->
+            <div id="inboxActiveBubblesRow" class="flex items-center gap-3.5 overflow-x-auto no-scrollbar pb-2 border-b border-sora-border"></div>
 
-            <!-- Activity & Followers Card -->
+            <!-- Activity Summary -->
             <div class="bg-sora-card border border-sora-border rounded-2xl p-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-full bg-rose-600/20 border border-rose-500/40 flex items-center justify-center text-rose-400 font-bold">⚡</div>
                     <div>
-                        <p class="text-xs font-extrabold text-white">New followers & likes</p>
-                        <p id="inboxActivitySummary" class="text-[11px] text-zinc-400">SoraNet creators & viewers engaged with your posts</p>
+                        <p class="text-xs font-extrabold text-white">Activity & Real Follows</p>
+                        <p id="inboxActivitySummary" class="text-[11px] text-zinc-400">0 followers • 0 following</p>
                     </div>
                 </div>
-                <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">NEW</span>
+                <span class="px-2 py-0.5 rounded-full bg-sora-elevated text-zinc-300 text-[10px] font-bold">LIVE</span>
             </div>
 
             <!-- Direct Messages Thread -->
@@ -369,10 +325,7 @@
                     <span class="text-[10px] text-emerald-400 font-bold">Safe Chat</span>
                 </div>
                 <div id="dmMessagesList" class="flex-1 p-3.5 space-y-2.5 overflow-y-auto text-xs">
-                    <div class="bg-sora-elevated border border-sora-border p-2.5 rounded-2xl max-w-xs">
-                        <p class="font-bold text-rose-400 text-[11px]">@soranet_support</p>
-                        <p class="text-zinc-200 mt-0.5">Baga nagaan gara SoraNet dhuftan! Upload (+), 24H Long, fi Settings (⚙️) ilaaluu dandeessu.</p>
-                    </div>
+                    <div class="text-center text-zinc-500 py-4">Start a conversation with a SoraNet member below.</div>
                 </div>
                 <form onsubmit="handleDmSubmit(event)" class="p-2.5 border-t border-sora-border bg-sora-dark flex gap-2">
                     <input type="text" id="dmInput" placeholder="Send a message..." class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
@@ -381,32 +334,31 @@
             </div>
         </section>
 
-        <!-- ==================== VIEW 4: PROFILE (TIKTOK STYLE + SETTINGS TRIGGER) ==================== -->
+        <!-- ==================== VIEW 4: PROFILE (TIKTOK STYLE + ☰ MENU TRIGGER) ==================== -->
         <section id="view-profile" class="app-view hidden pt-16 pb-20 px-3 md:px-6 max-w-4xl mx-auto space-y-5">
-            <!-- Top Profile Bar with Settings Trigger -->
             <div class="flex items-center justify-between">
                 <div>
-                    <h2 id="profileDisplayName" class="text-lg font-black text-white">SoraNet Creator</h2>
-                    <p id="profileHandleText" class="text-xs text-zinc-400">@soranet_creator</p>
+                    <h2 id="profileDisplayName" class="text-lg font-black text-white">Member</h2>
+                    <p id="profileHandleText" class="text-xs text-zinc-400">@username</p>
                 </div>
-                <button type="button" onclick="openSettingsDrawer()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sora-elevated hover:bg-zinc-800 border border-sora-border text-xs font-extrabold text-white transition">
-                    <span>⚙️</span>
-                    <span>Settings & Studio</span>
+                <button type="button" onclick="openSettingsDrawer()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sora-elevated hover:bg-zinc-800 border border-sora-border text-xs font-extrabold text-white transition" aria-label="Open Menu and Settings">
+                    <span class="text-base leading-none">☰</span>
+                    <span>Menu</span>
                 </button>
             </div>
 
-            <!-- Avatar + Following / Followers / Likes -->
+            <!-- Avatar + Following / Followers / Likes (Starts strictly at 0 for new accounts) -->
             <div class="flex items-center gap-5">
                 <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-rose-600 via-pink-500 to-indigo-600 flex items-center justify-center text-2xl font-black text-white shrink-0 shadow-lg">
                     <span id="profileInitials">SN</span>
                 </div>
                 <div class="flex-1 grid grid-cols-3 text-center bg-sora-card border border-sora-border rounded-2xl py-3">
                     <div>
-                        <p id="statFollowingNum" class="text-base font-black text-white">1</p>
+                        <p id="statFollowingNum" class="text-base font-black text-white">0</p>
                         <p class="text-[11px] text-zinc-400">Following</p>
                     </div>
                     <div>
-                        <p id="statFollowersNum" class="text-base font-black text-white">240</p>
+                        <p id="statFollowersNum" class="text-base font-black text-white">0</p>
                         <p class="text-[11px] text-zinc-400">Followers</p>
                     </div>
                     <div>
@@ -419,32 +371,30 @@
             <!-- Bio & Action Buttons -->
             <div class="space-y-2.5">
                 <p id="profileBioText" class="text-xs text-zinc-300 leading-relaxed">
-                    Afaan Oromoo & English • Shorts (60s–2m), 24H Long, Music & Nasheed • Ethiopia 🇪🇹 & Global 🌍
+                    SoraNet Creator • Real Videos, 24H Long, Music, Nasheed & Photos • Ethiopia 🇪🇹 & Worldwide 🌍
                 </p>
                 <div class="flex gap-2">
                     <button type="button" onclick="openUploadModal()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">
                         + Upload Media
                     </button>
                     <button type="button" onclick="openSettingsDrawer()" class="px-4 py-2.5 rounded-xl bg-sora-elevated hover:bg-zinc-800 border border-sora-border text-xs font-bold text-zinc-200 transition">
-                        Earnings & Payouts
+                        Wallet & Settings
                     </button>
                 </div>
             </div>
 
-            <!-- Profile Sub-Tabs: Posts Grid | Reposts | Liked -->
+            <!-- Profile Sub-Tabs -->
             <div class="grid grid-cols-3 border-b border-sora-border text-xs font-bold">
                 <button type="button" id="profTab-posts" onclick="setProfileTab('posts')" class="prof-sub-tab py-2.5 text-white border-b-2 border-white">Posts</button>
                 <button type="button" id="profTab-reposts" onclick="setProfileTab('reposts')" class="prof-sub-tab py-2.5 text-zinc-400 border-b-2 border-transparent">Reposts</button>
                 <button type="button" id="profTab-liked" onclick="setProfileTab('liked')" class="prof-sub-tab py-2.5 text-zinc-400 border-b-2 border-transparent">Liked</button>
             </div>
 
-            <!-- 3-Column TikTok Profile Grid -->
-            <div id="profileMediaGrid" class="grid grid-cols-3 gap-1.5">
-                <!-- Populated via JS -->
-            </div>
+            <!-- 3-Column Profile Media Grid -->
+            <div id="profileMediaGrid" class="grid grid-cols-3 gap-1.5"></div>
         </section>
 
-        <!-- ==================== BOTTOM NAVIGATION BAR (5 ITEMS: HOME, FRIENDS, +, INBOX, PROFILE) ==================== -->
+        <!-- ==================== BOTTOM NAVIGATION BAR (HOME, FRIENDS, +, INBOX, PROFILE) ==================== -->
         <nav class="fixed bottom-0 left-0 right-0 z-30 glass border-t border-white/10 h-16 px-2 flex items-center justify-around">
             <button type="button" id="nav-home" onclick="switchMainView('home')" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-white w-14">
                 <span class="text-lg leading-none">🏠</span>
@@ -474,14 +424,14 @@
     <div id="uploadModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden overflow-y-auto p-3 flex items-center justify-center">
         <div class="w-full max-w-lg bg-sora-card border border-sora-border rounded-3xl overflow-hidden shadow-2xl my-auto">
             <div class="px-5 py-3.5 border-b border-sora-border bg-sora-elevated flex items-center justify-between">
-                <h3 class="text-sm md:text-base font-extrabold text-white">Upload to SoraNet (+)</h3>
+                <h3 class="text-sm md:text-base font-extrabold text-white">Upload Real Media (+)</h3>
                 <button type="button" onclick="closeUploadModal()" class="text-zinc-400 hover:text-white text-lg font-bold">✕</button>
             </div>
 
             <form onsubmit="handleMediaUploadSubmit(event)" class="p-4 md:p-5 space-y-3.5">
                 <div>
                     <label class="block text-xs font-bold text-zinc-300 mb-1">Title / Mata-duree *</label>
-                    <input type="text" id="uploadTitle" required placeholder="Enter video, photo, music, or nasheed title..."
+                    <input type="text" id="uploadTitle" required placeholder="Enter title for your real video, photo, music, or nasheed..."
                         class="w-full bg-sora-elevated border border-sora-border rounded-xl px-3.5 py-2 text-xs md:text-sm text-white focus:outline-none focus:border-rose-500">
                 </div>
 
@@ -521,21 +471,19 @@
                     </select>
                 </div>
 
-                <!-- Real Device File Picker (<input type="file">) with Instant Preview -->
+                <!-- Real Device File Picker -->
                 <div class="p-3 rounded-2xl bg-sora-elevated border border-dashed border-zinc-600 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div>
-                            <p class="text-xs font-bold text-white">Pick File from Device (Video / Image / Audio)</p>
-                            <p id="pickedFileName" class="text-[11px] text-zinc-400">No file selected yet (preview ready)</p>
+                            <p class="text-xs font-bold text-white">Select Real File from Device</p>
+                            <p id="pickedFileName" class="text-[11px] text-zinc-400">Choose a real video, photo, or audio file</p>
                         </div>
                         <label class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer shrink-0">
                             Choose File
                             <input type="file" id="realMediaFileInput" accept="video/*,image/*,audio/*" onchange="handleRealFileSelected(event)" class="hidden">
                         </label>
                     </div>
-                    <div id="uploadPreviewBox" class="hidden rounded-xl overflow-hidden bg-black border border-sora-border p-2">
-                        <!-- Dynamic preview rendered here -->
-                    </div>
+                    <div id="uploadPreviewBox" class="hidden rounded-xl overflow-hidden bg-black border border-sora-border p-2"></div>
                 </div>
 
                 <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-950/30 border border-rose-500/20 text-xs">
@@ -564,9 +512,7 @@
                 </div>
             </div>
 
-            <div id="detailMediaStage" class="bg-black flex items-center justify-center max-h-96 overflow-hidden">
-                <!-- Media rendered here -->
-            </div>
+            <div id="detailMediaStage" class="bg-black flex items-center justify-center max-h-96 overflow-hidden"></div>
 
             <div class="p-4 space-y-3">
                 <div>
@@ -595,33 +541,45 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 5. SETTINGS & STUDIO DRAWER / MODAL (LANGUAGE, EARNINGS, PAYOUTS, VAULT) -->
+    <!-- 5. TIKTOK-STYLE MENU & SETTINGS AND PRIVACY DRAWER (☰)                -->
     <!-- ===================================================================== -->
     <div id="settingsModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden overflow-y-auto p-3 flex justify-end">
         <div class="w-full max-w-xl bg-sora-card border border-sora-border rounded-3xl p-5 space-y-5 h-fit my-auto shadow-2xl">
+            <!-- Header -->
             <div class="flex items-center justify-between border-b border-sora-border pb-3">
                 <div>
-                    <h2 class="text-lg font-black text-white">⚙️ SoraNet Settings & Studio</h2>
-                    <p class="text-xs text-zinc-400">Language, Creator Earnings, Payouts, Owner Rule & Admin Vault</p>
+                    <h2 id="menuDrawerTitle" class="text-lg font-black text-white">☰ Menu & Settings and privacy</h2>
+                    <p class="text-xs text-zinc-400">Wallet, Creator Studio, Settings & privacy, Payouts & Owner Vault</p>
                 </div>
                 <button type="button" onclick="closeSettingsDrawer()" class="px-3 py-1.5 rounded-xl bg-sora-elevated text-zinc-300 hover:text-white text-xs font-bold">✕</button>
             </div>
 
-            <!-- A. Multi-Language Switcher -->
-            <div class="p-4 rounded-2xl bg-sora-elevated border border-sora-border space-y-2">
-                <label class="block text-xs font-extrabold text-white">🌐 Language / Afaan</label>
-                <select id="settingsLangSelect" onchange="changeLanguage(this.value)" class="w-full bg-sora-dark border border-sora-border rounded-xl px-3 py-2 text-xs font-bold text-white">
-                    <option value="om">🇪🇹 Afaan Oromoo</option>
-                    <option value="en">🇺🇸 English</option>
-                    <option value="am">🇪🇹 አማርኛ (Amharic)</option>
-                    <option value="fr">🇫🇷 Français (French)</option>
-                    <option value="ar">🇸🇦 العربية (Arabic)</option>
-                    <option value="es">🇪🇸 Español (Spanish)</option>
-                </select>
+            <!-- Top Quick Menu Cards (Wallet, Activity center, Offline videos, Your QR code, Creator Studio) -->
+            <div class="bg-sora-elevated border border-sora-border rounded-2xl divide-y divide-sora-border text-xs font-bold">
+                <button type="button" onclick="toggleDrawerSection('walletSection')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-white/5">
+                    <span class="flex items-center gap-2.5 text-white"><span>👛</span><span>Wallet & Payouts (ETB / USD)</span></span>
+                    <span class="text-zinc-400">›</span>
+                </button>
+                <button type="button" onclick="showToast('Activity center: Real views, likes & follows tracked live.')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-white/5">
+                    <span class="flex items-center gap-2.5 text-white"><span>🕒</span><span>Activity center</span></span>
+                    <span class="text-zinc-400">›</span>
+                </button>
+                <button type="button" onclick="showToast('Offline videos: Downloaded items saved locally.')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-white/5">
+                    <span class="flex items-center gap-2.5 text-white"><span>☁️</span><span>Offline videos</span></span>
+                    <span class="text-zinc-400">›</span>
+                </button>
+                <button type="button" onclick="showToast('QR Code active for ' + (sessionUser?.username || '@user'))" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-white/5">
+                    <span class="flex items-center gap-2.5 text-white"><span>📱</span><span>Your QR code</span></span>
+                    <span class="text-zinc-400">›</span>
+                </button>
+                <button type="button" onclick="toggleDrawerSection('studioSection')" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-white/5">
+                    <span class="flex items-center gap-2.5 text-white"><span>🎬</span><span>Creator Studio (55% Ad Share)</span></span>
+                    <span class="text-zinc-400">›</span>
+                </button>
             </div>
 
-            <!-- B. Creator View Earnings Simulator (55% Ad Share) -->
-            <div class="p-4 rounded-2xl bg-sora-elevated border border-emerald-500/30 space-y-2.5">
+            <!-- Wallet & Creator Studio Panel -->
+            <div id="walletSection" class="p-4 rounded-2xl bg-sora-elevated border border-emerald-500/30 space-y-3">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-emerald-400">Creator View Earnings (55% Ad Share)</span>
                     <span class="text-xs font-bold text-white" id="simViewsLabel">330,000 Views</span>
@@ -630,68 +588,187 @@
                     <span id="simEarningsETB" class="text-xl font-black text-white">64,350 ETB</span>
                     <span id="simEarningsUSD" class="text-xs font-bold text-emerald-300">≈ $495.00 USD</span>
                 </div>
-                <input type="range" id="simViewsRange" min="10000" max="5000000" step="10000" value="330000" oninput="updateEarningsSimulator()" class="w-full accent-emerald-500">
-            </div>
+                <input type="range" id="simViewsRange" min="0" max="5000000" step="10000" value="330000" oninput="updateEarningsSimulator()" class="w-full accent-emerald-500">
 
-            <!-- C. Owner Ads Rule (10,000,000/month x 12 = 120,000,000/year) -->
-            <div class="p-4 rounded-2xl bg-gradient-to-r from-rose-950/70 to-indigo-950/70 border border-rose-500/30 space-y-1">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-rose-300">Owner Ads Rule</span>
-                    <span class="text-[11px] font-bold text-amber-300">12 Months</span>
+                <!-- Payout Channels: Ethiopia (Telebirr, E-birr, All ET Banks) + USA, Canada, UK, Africa -->
+                <div class="pt-2 border-t border-sora-border space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-white">💳 Payout Channels</span>
+                        <select id="payoutRegionFilter" onchange="renderPayoutMethodList()" class="bg-sora-dark border border-sora-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white">
+                            <option value="ET">🇪🇹 Ethiopia (Telebirr, E-birr, Banks)</option>
+                            <option value="US">🇺🇸 USA</option>
+                            <option value="CA">🇨🇦 Canada</option>
+                            <option value="UK">🇬🇧 UK</option>
+                            <option value="AF">🌍 Africa</option>
+                        </select>
+                    </div>
+                    <div id="payoutMethodList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                    <div class="flex gap-2">
+                        <input type="text" id="withdrawAccountInput" placeholder="Telebirr / E-birr / Bank account..." class="flex-1 bg-sora-dark border border-sora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                        <button type="button" onclick="handleWithdrawSubmit()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Withdraw</button>
+                    </div>
                 </div>
-                <p class="text-lg font-black text-white">10,000,000 / month × 12 = 120,000,000 / year</p>
-                <p class="text-[11px] text-zinc-300">Owner payout channels: Telebirr, E-birr & All Ethiopian Banks.</p>
             </div>
 
-            <!-- D. Payout Methods (Ethiopia + USA, Canada, UK, Africa) & Withdraw -->
+            <!-- Settings and privacy Full List (Matching Screenshots) -->
             <div class="p-4 rounded-2xl bg-sora-elevated border border-sora-border space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-white">💳 Payout Methods & Withdraw</span>
-                    <select id="payoutRegionFilter" onchange="renderPayoutMethodList()" class="bg-sora-dark border border-sora-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white">
-                        <option value="ET">🇪🇹 Ethiopia (Telebirr, E-birr, Banks)</option>
-                        <option value="US">🇺🇸 USA</option>
-                        <option value="CA">🇨🇦 Canada</option>
-                        <option value="UK">🇬🇧 UK</option>
-                        <option value="AF">🌍 Africa</option>
+                <h3 class="text-xs font-black uppercase tracking-wider text-zinc-300">Settings and privacy</h3>
+
+                <!-- Language Switcher -->
+                <div class="flex items-center justify-between py-2 border-b border-sora-border text-xs">
+                    <span class="font-bold text-white">🌐 Language / Afaan</span>
+                    <select id="settingsLangSelect" onchange="changeLanguage(this.value)" class="bg-sora-dark border border-sora-border rounded-xl px-2.5 py-1.5 text-xs font-bold text-white">
+                        <option value="om">🇪🇹 Afaan Oromoo</option>
+                        <option value="en">🇺🇸 English</option>
+                        <option value="am">🇪🇹 አማርኛ</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="ar">🇸🇦 العربية</option>
+                        <option value="es">🇪🇸 Español</option>
                     </select>
                 </div>
 
-                <div id="payoutMethodList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <!-- Populated via JS -->
-                </div>
-
-                <div class="flex gap-2">
-                    <input type="text" id="withdrawAccountInput" placeholder="Telebirr / E-birr / Bank account..." class="flex-1 bg-sora-dark border border-sora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
-                    <button type="button" onclick="handleWithdrawSubmit()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Withdraw</button>
+                <!-- Privacy & Interaction Toggles -->
+                <div class="space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Manage posts</span>
+                        <button type="button" onclick="switchMainView('profile'); closeSettingsDrawer();" class="text-rose-400 font-bold">Open ›</button>
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Content preferences</span>
+                        <span class="text-zinc-400">24H Long & Quick</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">LIVE requirement</span>
+                        <span class="text-amber-300 font-bold">1,000+ Followers</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Private account</span>
+                        <input type="checkbox" id="prefPrivateAccount" onchange="savePrivacyPrefs()" class="w-4 h-4 accent-rose-500">
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Allow comments & mentions</span>
+                        <input type="checkbox" id="prefComments" checked onchange="savePrivacyPrefs()" class="w-4 h-4 accent-rose-500">
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Direct messages</span>
+                        <input type="checkbox" id="prefDms" checked onchange="savePrivacyPrefs()" class="w-4 h-4 accent-rose-500">
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Allow reuse of content & downloads</span>
+                        <input type="checkbox" id="prefDownloads" checked onchange="savePrivacyPrefs()" class="w-4 h-4 accent-rose-500">
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Data Saver</span>
+                        <input type="checkbox" id="prefDataSaver" onchange="savePrivacyPrefs()" class="w-4 h-4 accent-rose-500">
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Ads personalization</span>
+                        <input type="checkbox" id="prefAds" checked onchange="savePrivacyPrefs()" class="w-4 h-4 accent-rose-500">
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                        <span class="text-zinc-200 font-semibold">Notifications, Account, Security & Help Center</span>
+                        <button type="button" onclick="showToast('Account, Security & Privacy Center active.')" class="text-indigo-400 font-bold">Active</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- E. Owner-Only Admin Vault (Protected by Owner Secret Code) -->
+            <!-- DEDICATED PIN-PROTECTED OWNER ADS & MODERATION VAULT -->
             <div class="p-4 rounded-2xl bg-sora-elevated border border-indigo-500/40 space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-indigo-300">🔐 Owner-Only Admin Vault</span>
-                    <span class="text-[10px] text-zinc-400">Code: sora-admin-120m</span>
+                    <span class="text-xs font-extrabold text-indigo-300">🔐 Owner Ads & Moderation Vault (Private PIN)</span>
+                    <span class="text-[10px] text-zinc-400">Owner Only</span>
                 </div>
 
-                <div id="ownerVaultLockBox" class="flex gap-2">
-                    <input type="password" id="ownerVaultSecretInput" value="sora-admin-120m" placeholder="Owner Secret Code..." class="flex-1 bg-sora-dark border border-sora-border rounded-xl px-3 py-2 text-xs text-white">
-                    <button type="button" onclick="unlockAdminVault()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Unlock</button>
-                </div>
-
-                <div id="ownerVaultPanel" class="hidden space-y-3 pt-2 border-t border-sora-border">
-                    <div id="adminUsersModerationList" class="space-y-2 text-xs">
-                        <!-- Populated via JS -->
+                <div id="ownerVaultLockBox" class="space-y-2">
+                    <p class="text-[11px] text-zinc-400">
+                        Protected private vault for Owner Ads revenue, Telebirr/E-birr/Bank withdrawals & user moderation.
+                    </p>
+                    <div class="flex gap-2">
+                        <input type="password" id="ownerVaultSecretInput" placeholder="Enter Owner Private PIN..." class="flex-1 bg-sora-dark border border-sora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                        <button type="button" onclick="unlockAdminVault()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Unlock</button>
                     </div>
-                    <div id="adminReportsModerationList" class="space-y-2 text-xs">
-                        <!-- Populated via JS -->
+                </div>
+
+                <div id="ownerVaultPanel" class="hidden space-y-4 pt-2 border-t border-sora-border">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">OWNER VERIFIED</span>
+                        <button type="button" onclick="lockAdminVault()" class="px-2.5 py-1 rounded-lg bg-sora-dark border border-sora-border text-[11px] font-bold text-rose-300">🔒 Lock</button>
+                    </div>
+
+                    <!-- Owner Ads Revenue Rule (10,000,000/month x 12 = 120,000,000/year) -->
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-sora-dark to-indigo-950/60 border border-emerald-500/40 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] font-extrabold uppercase text-emerald-400">Owner Ads Balance (10M × 12 = 120M/Yr)</p>
+                                <p id="ownerVaultAdsBalance" class="text-xl font-black text-white mt-0.5">120,000,000 ETB</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">12 Months</span>
+                        </div>
+                        <p id="ownerVaultAdsBreakdown" class="text-[11px] text-zinc-300">
+                            10,000,000/month × 12 months = 120,000,000/year
+                        </p>
+
+                        <!-- Owner Withdrawal (Telebirr, E-birr, All Ethiopian Banks & Global) -->
+                        <div class="pt-2 border-t border-white/10 space-y-2">
+                            <p class="text-[11px] font-extrabold text-white">Owner Payout (Telebirr, E-birr, All ET Banks & Global)</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <select id="ownerWithdrawChannel" class="bg-sora-elevated border border-sora-border rounded-xl px-2.5 py-2 text-xs font-bold text-white">
+                                    <option value="Telebirr (ET)">🇪🇹 Telebirr</option>
+                                    <option value="E-birr (ET)">🇪🇹 E-birr</option>
+                                    <option value="CBE (Commercial Bank of Ethiopia)">🇪🇹 CBE Bank</option>
+                                    <option value="Awash Bank (ET)">🇪🇹 Awash Bank</option>
+                                    <option value="Dashen Bank (ET)">🇪🇹 Dashen Bank</option>
+                                    <option value="Bank of Abyssinia (ET)">🇪🇹 Abyssinia Bank</option>
+                                    <option value="All ET Banks">🇪🇹 All ET Banks</option>
+                                    <option value="USA / Canada / UK / Africa">🌍 USA / CA / UK / Africa</option>
+                                </select>
+                                <input type="number" id="ownerWithdrawAmount" min="1" placeholder="Amount" class="bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white">
+                                <input type="text" id="ownerWithdrawDestination" placeholder="Phone / Account" class="bg-sora-elevated border border-sora-border rounded-xl px-3 py-2 text-xs text-white">
+                            </div>
+                            <button type="button" onclick="handleOwnerAdsWithdraw()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                                Withdraw Owner Ads Balance
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Change Owner Private PIN -->
+                    <div class="p-3 rounded-2xl bg-sora-dark border border-sora-border space-y-2">
+                        <p class="text-[11px] font-extrabold text-zinc-200">Change Owner Private PIN</p>
+                        <div class="flex gap-2">
+                            <input type="password" id="newOwnerPinInput" minlength="4" placeholder="New 4+ digit Owner PIN..." class="flex-1 bg-sora-elevated border border-sora-border rounded-xl px-3 py-1.5 text-xs text-white">
+                            <button type="button" onclick="updateOwnerPin()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Save PIN</button>
+                        </div>
+                    </div>
+
+                    <!-- User Monitoring, 7-Day Warning & Ban/Remove -->
+                    <div class="space-y-2">
+                        <p class="text-xs font-extrabold text-rose-300">🛡️ User Moderation (7-Day Warning & Remove/Ban)</p>
+                        <div id="adminUsersModerationList" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <!-- Reported Accounts & Content -->
+                    <div class="space-y-2">
+                        <p class="text-xs font-extrabold text-amber-300">🚩 Reported Accounts & Posts</p>
+                        <div id="adminReportsModerationList" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <!-- Audit Log -->
+                    <div class="space-y-1.5">
+                        <p class="text-xs font-extrabold text-indigo-300">📋 Owner Audit Log</p>
+                        <div id="ownerAuditLogList" class="max-h-28 overflow-y-auto space-y-1 text-[11px] text-zinc-300 bg-sora-dark p-2.5 rounded-xl border border-sora-border"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- F. Log Out Button -->
-            <button type="button" onclick="handleLogout()" class="w-full py-3 rounded-2xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-extrabold transition">
-                🚪 Log Out (Return to Auth Gate)
-            </button>
+            <!-- Switch Account & Log Out -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="handleSwitchAccount()" class="py-3 rounded-2xl bg-sora-elevated hover:bg-zinc-800 border border-sora-border text-zinc-200 text-xs font-extrabold transition">
+                    🔄 Switch account
+                </button>
+                <button type="button" onclick="handleLogout()" class="py-3 rounded-2xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-extrabold transition">
+                    🚪 Log out
+                </button>
+            </div>
         </div>
     </div>
 
@@ -707,125 +784,29 @@
     <!-- 7. APPLICATION JAVASCRIPT                                             -->
     <!-- ===================================================================== -->
     <script>
-        // --- Storage Keys ---
+        const MAX_FOLLOW_LIMIT = 100000000000; // 100B real follow ceiling
+
         const STORAGE = {
-            ACCOUNTS: 'soranet_accounts_v4',
-            SESSION: 'soranet_session_v4',
-            POSTS: 'soranet_posts_v4',
-            LIKED: 'soranet_liked_v4',
-            REPOSTED: 'soranet_reposted_v4',
-            FOLLOWING: 'soranet_following_v4',
-            FOLLOWERS: 'soranet_followers_v4',
-            COMMENTS: 'soranet_comments_v4',
-            COINS: 'soranet_coins_v4',
-            WARNING: 'soranet_warning_v4',
-            REPORTS: 'soranet_reports_v4',
-            USERS_MOD: 'soranet_users_mod_v4',
-            LANG: 'soranet_lang_v4'
+            ACCOUNTS: 'soranet_real_accounts_v1',
+            SESSION: 'soranet_real_session_v1',
+            POSTS: 'soranet_real_posts_v1',
+            LIKED: 'soranet_real_liked_v1',
+            REPOSTED: 'soranet_real_reposted_v1',
+            FOLLOW_GRAPH: 'soranet_real_follow_graph_v1', // { [followerHandle]: [targetHandle, ...] }
+            COMMENTS: 'soranet_real_comments_v1',
+            COINS: 'soranet_real_coins_v1',
+            WARNING: 'soranet_real_warning_v1',
+            REPORTS: 'soranet_real_reports_v1',
+            BANNED_USERS: 'soranet_real_banned_users_v1',
+            WARNED_USERS: 'soranet_real_warned_users_v1',
+            LANG: 'soranet_real_lang_v1',
+            PRIVACY: 'soranet_real_privacy_v1',
+            OWNER_PIN: 'soranet_real_owner_pin_v1',
+            OWNER_ADS_WITHDRAWN: 'soranet_real_owner_ads_withdrawn_v1',
+            OWNER_AUDIT: 'soranet_real_owner_audit_v1'
         };
 
         const FORBIDDEN_TERMS = ['porn', 'nude', 'nudity', 'qullaa', 'sex', 'salala', 'idiot', 'stupid', 'arrabsoo'];
-
-        const SEED_POSTS = [
-            {
-                id: 101,
-                space: 'long',
-                category: 'long_video',
-                title: '24:00:00 Full Oromia & Global Culture Stream',
-                creator: '@oromia_heritage',
-                duration: '24:00:00',
-                sound: '⭐ Favorite: Oromia Acoustic Sound',
-                views: '1.2M views',
-                likes: 48200,
-                viral: true,
-                mediaType: 'image',
-                mediaUrl: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 102,
-                space: 'long',
-                category: 'long_music',
-                title: 'Long Music Session (06:00:00) — East Africa & Global Mix',
-                creator: '@biftu_music',
-                duration: '06:00:00',
-                sound: '⭐ Favorite: Global Afrobeat Mix',
-                views: '810K views',
-                likes: 31900,
-                viral: false,
-                mediaType: 'image',
-                mediaUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 103,
-                space: 'long',
-                category: 'long_nasheed',
-                title: 'Long Nasheed Collection (04:30:00) — Peace & Reflection',
-                creator: '@nashiida_galma',
-                duration: '04:30:00',
-                sound: '⭐ Favorite: Calm Nasheed Vocals',
-                views: '690K views',
-                likes: 29400,
-                viral: true,
-                mediaType: 'image',
-                mediaUrl: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 201,
-                space: 'quick',
-                category: 'short_video',
-                title: '90s Short: How SoraNet Creators Earn from Views ⚡',
-                creator: '@soranet_creators',
-                duration: '01:30',
-                sound: '⭐ Favorite: Global Afrobeat Mix',
-                views: '540K views',
-                likes: 22100,
-                viral: true,
-                mediaType: 'image',
-                mediaUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 202,
-                space: 'quick',
-                category: 'photo',
-                title: 'Finfinnee & Highlands Sunset Photo Frame 🖼️',
-                creator: '@addis_lens',
-                duration: 'PHOTO',
-                sound: '⭐ Favorite: Oromia Acoustic Sound',
-                views: '275K views',
-                likes: 14600,
-                viral: false,
-                mediaType: 'image',
-                mediaUrl: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 203,
-                space: 'quick',
-                category: 'music',
-                title: 'Short Music Clip: Acoustic Rhythm & Vibe 🎵',
-                creator: '@biftu_music',
-                duration: '01:15',
-                sound: '⭐ Favorite: Oromia Acoustic Sound',
-                views: '412K views',
-                likes: 19800,
-                viral: true,
-                mediaType: 'image',
-                mediaUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 204,
-                space: 'quick',
-                category: 'nasheed',
-                title: 'Short Nasheed: Morning Gratitude & Calm 🌙',
-                creator: '@nashiida_galma',
-                duration: '01:45',
-                sound: '⭐ Favorite: Calm Nasheed Vocals',
-                views: '389K views',
-                likes: 18500,
-                viral: false,
-                mediaType: 'image',
-                mediaUrl: 'https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=900&q=80'
-            }
-        ];
 
         function readStore(key, fallback) {
             try {
@@ -842,39 +823,64 @@
             } catch (_) {}
         }
 
-        // --- App State ---
-        let accounts = readStore(STORAGE.ACCOUNTS, [
-            { fullName: 'SoraNet Creator', username: '@soranet_creator', secretCode: 'sora1234' }
-        ]);
+        // Strict real-data initial state: no fake posts, no fake follower counts
+        let accounts = readStore(STORAGE.ACCOUNTS, []);
         let sessionUser = readStore(STORAGE.SESSION, null);
-        let posts = readStore(STORAGE.POSTS, SEED_POSTS);
+        let posts = readStore(STORAGE.POSTS, []);
         let likedIds = readStore(STORAGE.LIKED, []);
         let repostedIds = readStore(STORAGE.REPOSTED, []);
-        let followingList = readStore(STORAGE.FOLLOWING, ['@oromia_heritage']);
-        let myFollowers = readStore(STORAGE.FOLLOWERS, 240);
-        let commentsByPost = readStore(STORAGE.COMMENTS, {
-            101: [{ author: '@caalaa_et', text: '24H stream runs smoothly!' }]
-        });
-        let myCoins = readStore(STORAGE.COINS, 5000);
+        let followGraph = readStore(STORAGE.FOLLOW_GRAPH, {}); // map of handle -> array of followed handles
+        let commentsByPost = readStore(STORAGE.COMMENTS, {});
+        let myCoins = readStore(STORAGE.COINS, 0);
         let activeWarning = readStore(STORAGE.WARNING, null);
-        let reportsList = readStore(STORAGE.REPORTS, [
-            { id: 1, target: '@sample_account', reason: 'Reported for rule review', status: 'Pending' }
-        ]);
-        let modUsers = readStore(STORAGE.USERS_MOD, [
-            { handle: '@soranet_creator', followers: 240, warned7d: false, banned: false },
-            { handle: '@oromia_heritage', followers: 15200, warned7d: false, banned: false },
-            { handle: '@nashiida_galma', followers: 9400, warned7d: false, banned: false }
-        ]);
+        let reportsList = readStore(STORAGE.REPORTS, []);
+        let bannedUsers = readStore(STORAGE.BANNED_USERS, []);
+        let warnedUsers = readStore(STORAGE.WARNED_USERS, []);
         let currentLang = readStore(STORAGE.LANG, 'om');
+        let privacyPrefs = readStore(STORAGE.PRIVACY, {
+            privateAccount: false,
+            comments: true,
+            dms: true,
+            downloads: true,
+            dataSaver: false,
+            ads: true
+        });
+        let ownerPin = readStore(STORAGE.OWNER_PIN, '2026');
+        let ownerAdsWithdrawn = readStore(STORAGE.OWNER_ADS_WITHDRAWN, 0);
+        let ownerAuditLog = readStore(STORAGE.OWNER_AUDIT, [
+            'Owner Vault initialized (10,000,000/month × 12 = 120,000,000/year rule).'
+        ]);
+        let vaultUnlocked = false;
 
         let homeTopTab = 'foryou';
         let longSubFilter = 'all_long';
         let quickSubFilter = 'all_quick';
         let profileSubTab = 'posts';
         let activeDetailPostId = null;
-        let pendingUploadedFile = null; // { objectUrl, mediaType, fileName }
+        let pendingUploadedFile = null;
 
-        // --- Safety Helper ---
+        // --- Real Follower / Following Helpers (0 for new accounts, real growth up to 100B) ---
+        function getFollowingList(handle) {
+            if (!handle) return [];
+            return Array.isArray(followGraph[handle]) ? followGraph[handle] : [];
+        }
+
+        function getRealFollowerCount(targetHandle) {
+            if (!targetHandle) return 0;
+            let count = 0;
+            Object.keys(followGraph).forEach(follower => {
+                if (Array.isArray(followGraph[follower]) && followGraph[follower].includes(targetHandle)) {
+                    count += 1;
+                }
+            });
+            return Math.min(count, MAX_FOLLOW_LIMIT);
+        }
+
+        function getRealFollowingCount(userHandle) {
+            return Math.min(getFollowingList(userHandle).length, MAX_FOLLOW_LIMIT);
+        }
+
+        // --- Safety & Warning Helpers ---
         function isUnsafeText(text) {
             const val = (text || '').toLowerCase();
             return FORBIDDEN_TERMS.some(term => val.includes(term));
@@ -882,7 +888,7 @@
 
         function triggerSevenDayWarning(reason) {
             activeWarning = {
-                reason: reason || 'Rule violation detected. 7-day warning issued.',
+                reason: reason || '7-day rule warning issued.',
                 days: 7
             };
             writeStore(STORAGE.WARNING, activeWarning);
@@ -900,7 +906,7 @@
             }
         }
 
-        // --- 1. AUTH GATE LOGIC ---
+        // --- 1. AUTH GATE ---
         function switchAuthMode(mode) {
             const isSignup = mode === 'signup';
             document.getElementById('signupForm').classList.toggle('hidden', !isSignup);
@@ -934,6 +940,11 @@
                 return;
             }
 
+            if (bannedUsers.some(u => u.toLowerCase() === username.toLowerCase())) {
+                showToast('🚫 This @username has been removed/banned by the Owner.');
+                return;
+            }
+
             const existingIdx = accounts.findIndex(a => a.username.toLowerCase() === username.toLowerCase());
             const userObj = { fullName, username, secretCode };
             if (existingIdx >= 0) {
@@ -941,9 +952,13 @@
             } else {
                 accounts.push(userObj);
             }
+            if (!Array.isArray(followGraph[username])) {
+                followGraph[username] = [];
+                writeStore(STORAGE.FOLLOW_GRAPH, followGraph);
+            }
             writeStore(STORAGE.ACCOUNTS, accounts);
             completeAuth(userObj);
-            showToast(`Account created for ${username}! Welcome to SoraNet.`);
+            showToast(`Account created for ${username} (0 Followers, 0 Following).`);
         }
 
         function handleLogin(e) {
@@ -951,23 +966,22 @@
             const username = normalizeHandle(document.getElementById('loginUsername').value);
             const secretCode = document.getElementById('loginSecretCode').value.trim();
 
+            if (bannedUsers.some(u => u.toLowerCase() === username.toLowerCase())) {
+                showToast('🚫 Account removed/banned by the Owner.');
+                return;
+            }
+
             const found = accounts.find(
                 a => a.username.toLowerCase() === username.toLowerCase() && a.secretCode === secretCode
             );
 
             if (!found) {
-                showToast('Invalid @username or Secret Code. Sign up or try Quick Demo Login.');
+                showToast('Account not found or Secret Code incorrect. Please Sign Up first.');
                 return;
             }
 
             completeAuth(found);
-            showToast(`Welcome back, ${found.username}!`);
-        }
-
-        function quickDemoLogin() {
-            const demo = accounts[0] || { fullName: 'SoraNet Creator', username: '@soranet_creator', secretCode: 'sora1234' };
-            completeAuth(demo);
-            showToast(`Logged in with demo account ${demo.username}`);
+            showToast(`Welcome, ${found.username}`);
         }
 
         function completeAuth(userObj) {
@@ -976,6 +990,13 @@
             document.getElementById('authGateScreen').classList.add('hidden');
             document.getElementById('mainAppShell').classList.remove('hidden');
             renderAllViews();
+        }
+
+        function handleSwitchAccount() {
+            closeSettingsDrawer();
+            switchAuthMode('login');
+            document.getElementById('mainAppShell').classList.add('hidden');
+            document.getElementById('authGateScreen').classList.remove('hidden');
         }
 
         function handleLogout() {
@@ -987,7 +1008,7 @@
             showToast('Logged out.');
         }
 
-        // --- 2. MAIN NAVIGATION & HOME SPACES (24H LONG vs FOR YOU QUICK) ---
+        // --- 2. NAVIGATION & HOME SPACES ('24H LONG' vs 'FOR YOU') ---
         function switchMainView(viewName) {
             document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
             const target = document.getElementById(`view-${viewName}`);
@@ -1005,6 +1026,7 @@
 
             if (viewName === 'home') renderHomeFeed();
             if (viewName === 'friends') renderFriendsAndLive();
+            if (viewName === 'inbox') renderInboxView();
             if (viewName === 'profile') renderProfileView();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1033,9 +1055,9 @@
             renderHomeFeed();
         }
 
-        function openLiveFromTopTab() {
+        function openLiveRoom() {
             switchMainView('friends');
-            showToast('Live Room (1,000+ Followers Rule)');
+            showToast('Live Room (1,000+ real followers required)');
         }
 
         function toggleSearchBar() {
@@ -1094,70 +1116,75 @@
             }
         }
 
-        // Dedicated '24H Long' Renderer (Long Video, Long Music, Long Nasheed)
         function renderLongSpace() {
             const q = (document.getElementById('homeSearchInput')?.value || '').trim().toLowerCase();
             const grid = document.getElementById('longSpaceGrid');
             const items = posts.filter(p => {
+                if (bannedUsers.includes(p.creator)) return false;
                 if (p.space !== 'long') return false;
                 if (longSubFilter !== 'all_long' && p.category !== longSubFilter) return false;
                 return matchesSearch(p, q);
             });
 
             if (items.length === 0) {
-                grid.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-zinc-400 bg-sora-card rounded-2xl border border-sora-border">No 24H long items in this filter yet.</div>`;
+                grid.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-zinc-400 bg-sora-card rounded-2xl border border-sora-border">No real 24H long uploads yet. Tap (+) to upload a Long Video, Long Music, or Long Nasheed.</div>`;
                 return;
             }
 
-            grid.innerHTML = items.map(p => `
-                <article class="bg-sora-card border border-sora-border rounded-2xl overflow-hidden flex flex-col">
-                    <div onclick="openDetailModal(${p.id})" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
-                        ${renderPostPreviewTag(p)}
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-indigo-600/90 text-white text-[10px] font-extrabold">${getCategoryLabel(p.category)}</span>
-                        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/85 text-white text-[11px] font-extrabold">${p.duration}</span>
-                    </div>
-                    <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 onclick="openDetailModal(${p.id})" class="text-sm font-extrabold text-white line-clamp-2 cursor-pointer hover:text-rose-400">${p.title}</h3>
-                            <p class="text-xs text-zinc-400 mt-1">${p.creator} • ${p.views}</p>
+            grid.innerHTML = items.map(p => {
+                const realLikes = Array.isArray(p.likedBy) ? p.likedBy.length : 0;
+                const iLiked = sessionUser && Array.isArray(p.likedBy) && p.likedBy.includes(sessionUser.username);
+                return `
+                    <article class="bg-sora-card border border-sora-border rounded-2xl overflow-hidden flex flex-col">
+                        <div onclick="openDetailModal(${p.id})" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
+                            ${renderPostMediaElement(p)}
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-indigo-600/90 text-white text-[10px] font-extrabold">${getCategoryLabel(p.category)}</span>
+                            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/85 text-white text-[11px] font-extrabold">${p.duration}</span>
                         </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-sora-border text-xs font-bold">
-                            <button type="button" onclick="toggleLikePost(${p.id})" class="${likedIds.includes(p.id) ? 'text-rose-500' : 'text-zinc-300'}">❤️ ${formatCompact(p.likes + (likedIds.includes(p.id) ? 1 : 0))}</button>
-                            <button type="button" onclick="openDetailModal(${p.id})" class="text-zinc-300">💬 Comment</button>
-                            <button type="button" onclick="repostPost(${p.id})" class="text-emerald-400">🔁 Repost</button>
-                            <button type="button" onclick="copyPostLink(${p.id})" class="text-indigo-400">🔗 Link</button>
+                        <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 onclick="openDetailModal(${p.id})" class="text-sm font-extrabold text-white line-clamp-2 cursor-pointer hover:text-rose-400">${escapeHtml(p.title)}</h3>
+                                <p class="text-xs text-zinc-400 mt-1">${escapeHtml(p.creator)}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-sora-border text-xs font-bold">
+                                <button type="button" onclick="toggleLikePost(${p.id})" class="${iLiked ? 'text-rose-500' : 'text-zinc-300'}">❤️ ${formatCompact(realLikes)}</button>
+                                <button type="button" onclick="openDetailModal(${p.id})" class="text-zinc-300">💬 ${(commentsByPost[p.id] || []).length}</button>
+                                <button type="button" onclick="repostPost(${p.id})" class="text-emerald-400">🔁 Repost</button>
+                                <button type="button" onclick="copyPostLink(${p.id})" class="text-indigo-400">🔗 Link</button>
+                            </div>
                         </div>
-                    </div>
-                </article>
-            `).join('');
+                    </article>
+                `;
+            }).join('');
         }
 
-        // Combined 'For You' Quick/Short Space (Short Video 60s-2m, Photo, Music, Nasheed)
         function renderQuickSpace() {
             const q = (document.getElementById('homeSearchInput')?.value || '').trim().toLowerCase();
             const list = document.getElementById('quickFeedList');
+            const myFollowing = getFollowingList(sessionUser?.username);
 
-            let items = posts.filter(p => {
+            const items = posts.filter(p => {
+                if (bannedUsers.includes(p.creator)) return false;
                 if (p.space !== 'quick') return false;
-                if (homeTopTab === 'following' && !followingList.includes(p.creator)) return false;
+                if (homeTopTab === 'following' && !myFollowing.includes(p.creator)) return false;
                 if (quickSubFilter !== 'all_quick' && p.category !== quickSubFilter) return false;
                 return matchesSearch(p, q);
             });
 
             if (items.length === 0) {
-                list.innerHTML = `<div class="p-8 text-center text-xs text-zinc-400 bg-sora-card rounded-2xl border border-sora-border">No items match your current filter. Try All Quick or follow creators!</div>`;
+                list.innerHTML = `<div class="p-8 text-center text-xs text-zinc-400 bg-sora-card rounded-2xl border border-sora-border">No real uploads here yet. Tap (+) to upload a real video, photo, music, or nasheed.</div>`;
                 return;
             }
 
             list.innerHTML = items.map(p => {
-                const isLiked = likedIds.includes(p.id);
-                const isFollowed = followingList.includes(p.creator);
+                const iLiked = sessionUser && Array.isArray(p.likedBy) && p.likedBy.includes(sessionUser.username);
+                const realLikes = Array.isArray(p.likedBy) ? p.likedBy.length : 0;
+                const isFollowed = myFollowing.includes(p.creator);
                 const commentCount = (commentsByPost[p.id] || []).length;
-                const displayLikes = p.likes + (isLiked ? 1 : 0);
+                const isOwnPost = sessionUser && sessionUser.username === p.creator;
 
                 return `
                     <article class="bg-sora-card border border-sora-border rounded-3xl overflow-hidden shadow-lg">
-                        <!-- Top Row: Creator + Follow + Category -->
                         <div class="px-4 py-3 flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-rose-600 to-indigo-600 flex items-center justify-center text-xs font-black text-white">
@@ -1165,28 +1192,28 @@
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-xs font-extrabold text-white">${p.creator}</span>
+                                        <span class="text-xs font-extrabold text-white">${escapeHtml(p.creator)}</span>
                                         ${p.viral ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-extrabold">VIRAL</span>' : ''}
                                     </div>
                                     <span class="text-[11px] text-zinc-400">${getCategoryLabel(p.category)} • ${p.duration}</span>
                                 </div>
                             </div>
-                            <button type="button" onclick="toggleFollowCreator('${p.creator}')" class="px-3 py-1 rounded-full text-xs font-extrabold transition ${isFollowed ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/40' : 'bg-rose-600 text-white'}">
-                                ${isFollowed ? 'Following ✓' : 'Follow'}
-                            </button>
+                            ${!isOwnPost ? `
+                                <button type="button" onclick="toggleFollowCreator('${p.creator}')" class="px-3 py-1 rounded-full text-xs font-extrabold transition ${isFollowed ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/40' : 'bg-rose-600 text-white'}">
+                                    ${isFollowed ? 'Following ✓' : 'Follow'}
+                                </button>
+                            ` : `<span class="text-[10px] font-bold text-zinc-400">Your Post</span>`}
                         </div>
 
-                        <!-- Media Frame + Right TikTok Action Rail -->
                         <div class="relative bg-black">
-                            <div onclick="openDetailModal(${p.id})" class="aspect-[4/3] sm:aspect-video cursor-pointer overflow-hidden">
-                                ${renderPostPreviewTag(p)}
+                            <div onclick="openDetailModal(${p.id})" class="aspect-[4/3] sm:aspect-video cursor-pointer overflow-hidden flex items-center justify-center">
+                                ${renderPostMediaElement(p)}
                             </div>
 
-                            <!-- Right Vertical Action Bar -->
                             <div class="absolute right-3 bottom-3 flex flex-col items-center gap-3 z-10">
                                 <button type="button" onclick="toggleLikePost(${p.id})" class="w-10 h-10 rounded-full bg-black/65 border border-white/15 flex flex-col items-center justify-center text-white active:scale-90 transition">
-                                    <span class="text-base leading-none ${isLiked ? 'text-rose-500' : ''}">❤️</span>
-                                    <span class="text-[9px] font-bold mt-0.5">${formatCompact(displayLikes)}</span>
+                                    <span class="text-base leading-none ${iLiked ? 'text-rose-500' : ''}">❤️</span>
+                                    <span class="text-[9px] font-bold mt-0.5">${formatCompact(realLikes)}</span>
                                 </button>
                                 <button type="button" onclick="openDetailModal(${p.id})" class="w-10 h-10 rounded-full bg-black/65 border border-white/15 flex flex-col items-center justify-center text-white active:scale-90 transition">
                                     <span class="text-base leading-none">💬</span>
@@ -1207,17 +1234,19 @@
                             </div>
                         </div>
 
-                        <!-- Bottom Caption & Sound -->
                         <div class="p-4 space-y-1">
-                            <h3 onclick="openDetailModal(${p.id})" class="text-sm font-extrabold text-white cursor-pointer hover:text-rose-400">${p.title}</h3>
-                            <p class="text-[11px] text-indigo-300 truncate">${p.sound} • ${p.views}</p>
+                            <h3 onclick="openDetailModal(${p.id})" class="text-sm font-extrabold text-white cursor-pointer hover:text-rose-400">${escapeHtml(p.title)}</h3>
+                            <p class="text-[11px] text-indigo-300 truncate">${escapeHtml(p.sound)}</p>
                         </div>
                     </article>
                 `;
             }).join('');
         }
 
-        function renderPostPreviewTag(post) {
+        function renderPostMediaElement(post) {
+            if (!post.mediaUrl) {
+                return `<div class="w-full h-full flex items-center justify-center text-xs text-zinc-400 p-4">Media file</div>`;
+            }
             if (post.mediaType === 'video') {
                 return `<video src="${post.mediaUrl}" controls playsinline class="w-full h-full object-cover"></video>`;
             }
@@ -1229,36 +1258,63 @@
                     </div>
                 `;
             }
-            return `<img src="${post.mediaUrl}" alt="${post.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/18181b/f43f5e?text=SoraNet'">`;
+            return `<img src="${post.mediaUrl}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover">`;
         }
 
-        // --- 3. INTERACTIONS (LIKE, COMMENT, FOLLOW, REPOST, COPY LINK, SHARE, REPORT) ---
+        // --- 3. REAL INTERACTIONS (LIKE, FOLLOW, REPOST, COPY LINK, SHARE, REPORT) ---
         function toggleLikePost(id) {
-            const idx = likedIds.indexOf(id);
+            if (!sessionUser) return;
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+            if (!Array.isArray(post.likedBy)) post.likedBy = [];
+
+            const idx = post.likedBy.indexOf(sessionUser.username);
             if (idx >= 0) {
-                likedIds.splice(idx, 1);
+                post.likedBy.splice(idx, 1);
             } else {
-                likedIds.push(id);
+                post.likedBy.push(sessionUser.username);
                 showToast('Liked ❤️');
             }
+
+            if (idx >= 0) {
+                likedIds = likedIds.filter(x => x !== id);
+            } else if (!likedIds.includes(id)) {
+                likedIds.push(id);
+            }
+
+            writeStore(STORAGE.POSTS, posts);
             writeStore(STORAGE.LIKED, likedIds);
             renderHomeFeed();
             renderProfileView();
             if (activeDetailPostId === id) syncDetailModalState();
         }
 
-        function toggleFollowCreator(handle) {
-            const idx = followingList.indexOf(handle);
-            if (idx >= 0) {
-                followingList.splice(idx, 1);
-                showToast(`Unfollowed ${handle}`);
-            } else {
-                followingList.push(handle);
-                showToast(`Following ${handle} ✓`);
+        function toggleFollowCreator(targetHandle) {
+            if (!sessionUser || !targetHandle) return;
+            if (targetHandle.toLowerCase() === sessionUser.username.toLowerCase()) {
+                showToast('You cannot follow your own account.');
+                return;
             }
-            writeStore(STORAGE.FOLLOWING, followingList);
+
+            const currentList = getFollowingList(sessionUser.username);
+            const idx = currentList.indexOf(targetHandle);
+            if (idx >= 0) {
+                currentList.splice(idx, 1);
+                showToast(`Unfollowed ${targetHandle}`);
+            } else {
+                if (currentList.length >= MAX_FOLLOW_LIMIT) {
+                    showToast('Follow limit (100B) reached.');
+                    return;
+                }
+                currentList.push(targetHandle);
+                showToast(`Followed ${targetHandle} ✓`);
+            }
+
+            followGraph[sessionUser.username] = currentList;
+            writeStore(STORAGE.FOLLOW_GRAPH, followGraph);
             renderHomeFeed();
             renderFriendsAndLive();
+            renderInboxView();
             renderProfileView();
             if (activeDetailPostId) syncDetailModalState();
         }
@@ -1287,7 +1343,7 @@
 
         function sharePost(id) {
             copyPostLink(id);
-            showToast('Ready to share on WhatsApp, Telegram & Social 📤');
+            showToast('Ready to share 📤');
         }
 
         // --- 4. DETAIL MODAL & COMMENTS ---
@@ -1307,22 +1363,22 @@
             if (!post) return;
 
             document.getElementById('detailModalBadge').textContent = `${getCategoryLabel(post.category)} • ${post.duration}`;
-            document.getElementById('detailMediaStage').innerHTML = renderPostPreviewTag(post);
+            document.getElementById('detailMediaStage').innerHTML = renderPostMediaElement(post);
             document.getElementById('detailTitle').textContent = post.title;
-            document.getElementById('detailMeta').textContent = `${post.creator} • ${post.sound} • ${post.views}`;
+            document.getElementById('detailMeta').textContent = `${post.creator} • ${post.sound}`;
 
-            const liked = likedIds.includes(post.id);
-            document.getElementById('detailLikesCount').textContent = (post.likes + (liked ? 1 : 0)).toLocaleString();
+            const realLikes = Array.isArray(post.likedBy) ? post.likedBy.length : 0;
+            document.getElementById('detailLikesCount').textContent = realLikes.toLocaleString();
 
-            const followed = followingList.includes(post.creator);
+            const followed = getFollowingList(sessionUser?.username).includes(post.creator);
             const fBtn = document.getElementById('detailFollowBtn');
             fBtn.textContent = followed ? 'Following ✓' : 'Follow';
 
             const list = document.getElementById('detailCommentsList');
             const items = commentsByPost[post.id] || [];
             list.innerHTML = items.length
-                ? items.map(c => `<div class="p-2 rounded-xl bg-sora-elevated border border-sora-border"><span class="font-bold text-rose-400">${c.author}:</span> <span class="text-zinc-200">${c.text}</span></div>`).join('')
-                : `<p class="text-zinc-500">No comments yet. Be the first to comment!</p>`;
+                ? items.map(c => `<div class="p-2 rounded-xl bg-sora-elevated border border-sora-border"><span class="font-bold text-rose-400">${escapeHtml(c.author)}:</span> <span class="text-zinc-200">${escapeHtml(c.text)}</span></div>`).join('')
+                : `<p class="text-zinc-500">No comments yet.</p>`;
         }
 
         function toggleLikeActiveItem() {
@@ -1344,6 +1400,10 @@
 
         function submitDetailComment() {
             if (!activeDetailPostId) return;
+            if (!privacyPrefs.comments) {
+                showToast('Comments are disabled in Settings and privacy.');
+                return;
+            }
             const input = document.getElementById('detailCommentInput');
             const text = input.value.trim();
             if (!text) return;
@@ -1356,14 +1416,14 @@
 
             if (!commentsByPost[activeDetailPostId]) commentsByPost[activeDetailPostId] = [];
             commentsByPost[activeDetailPostId].unshift({
-                author: sessionUser?.username || '@soranet_creator',
+                author: sessionUser?.username || '@user',
                 text
             });
             writeStore(STORAGE.COMMENTS, commentsByPost);
             input.value = '';
             syncDetailModalState();
             renderHomeFeed();
-            showToast('Comment added 💬');
+            showToast('Comment posted 💬');
         }
 
         function reportActiveItem() {
@@ -1377,17 +1437,17 @@
             });
             writeStore(STORAGE.REPORTS, reportsList);
             renderAdminVaultLists();
-            showToast('🚩 Report sent to Owner Vault');
+            showToast('🚩 Report submitted to Owner Vault');
         }
 
         // --- 5. REAL MEDIA UPLOAD MODAL (+) ---
         function openUploadModal() {
             if (!sessionUser) {
-                showToast('Please log in or sign up first.');
+                showToast('Please Sign Up or Log In first.');
                 return;
             }
             pendingUploadedFile = null;
-            document.getElementById('pickedFileName').textContent = 'No file selected yet (preview ready)';
+            document.getElementById('pickedFileName').textContent = 'Choose a real video, photo, or audio file';
             document.getElementById('uploadPreviewBox').classList.add('hidden');
             document.getElementById('uploadPreviewBox').innerHTML = '';
             document.getElementById('uploadModal').classList.remove('hidden');
@@ -1444,32 +1504,30 @@
                 return;
             }
 
-            const isLongSpace = category.startsWith('long_');
-            const fallbackThumb =
-                category.includes('nasheed')
-                    ? 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=900&q=80'
-                    : category.includes('music')
-                    ? 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80'
-                    : 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80';
+            if (!pendingUploadedFile || !pendingUploadedFile.objectUrl) {
+                showToast('Please choose a real video, photo, or audio file from your device.');
+                return;
+            }
 
+            const isLongSpace = category.startsWith('long_');
             const newPost = {
                 id: Date.now(),
                 space: isLongSpace ? 'long' : 'quick',
                 category,
                 title,
-                creator: sessionUser?.username || '@soranet_creator',
+                creator: sessionUser.username,
                 duration,
                 sound,
-                views: '1 view',
-                likes: 1,
                 viral,
-                mediaType: pendingUploadedFile ? pendingUploadedFile.mediaType : 'image',
-                mediaUrl: pendingUploadedFile ? pendingUploadedFile.objectUrl : fallbackThumb
+                likedBy: [],
+                mediaType: pendingUploadedFile.mediaType,
+                mediaUrl: pendingUploadedFile.objectUrl
             };
 
             posts.unshift(newPost);
             writeStore(STORAGE.POSTS, posts);
             document.getElementById('uploadTitle').value = '';
+            document.getElementById('realMediaFileInput').value = '';
             closeUploadModal();
 
             switchMainView('home');
@@ -1478,31 +1536,41 @@
             showToast(`Published to ${isLongSpace ? '24H Long' : 'For You'}!`);
         }
 
-        // --- 6. FRIENDS, LIVE (1,000+ FOLLOWERS RULE) & INBOX ---
+        // --- 6. FRIENDS, LIVE (1,000+ REAL FOLLOWERS) & INBOX ---
         function renderFriendsAndLive() {
-            document.getElementById('liveMyFollowersCount').textContent = myFollowers.toLocaleString();
+            const realFollowers = getRealFollowerCount(sessionUser?.username);
+            document.getElementById('liveMyFollowersCount').textContent = realFollowers.toLocaleString();
             const badge = document.getElementById('liveFollowerGateBadge');
-            if (myFollowers >= 1000) {
-                badge.textContent = 'Unlocked (1,000+ Followers ✓)';
+            if (realFollowers >= 1000) {
+                badge.textContent = 'Unlocked (1,000+ Real Followers ✓)';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
             } else {
-                badge.textContent = 'Requires 1,000 Followers';
+                badge.textContent = 'Requires 1,000 Real Followers';
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold';
             }
 
-            const creators = ['@oromia_heritage', '@biftu_music', '@nashiida_galma', '@addis_lens', '@soranet_creators'];
-            document.getElementById('friendsListContainer').innerHTML = creators.map(handle => {
-                const isF = followingList.includes(handle);
+            const others = accounts.filter(a => !bannedUsers.includes(a.username) && (!sessionUser || a.username !== sessionUser.username));
+            const myFollowing = getFollowingList(sessionUser?.username);
+            const container = document.getElementById('friendsListContainer');
+
+            if (others.length === 0) {
+                container.innerHTML = `<p class="py-4 text-xs text-zinc-400">Other registered accounts will appear here so members can follow each other genuinely.</p>`;
+                return;
+            }
+
+            container.innerHTML = others.map(acc => {
+                const isF = myFollowing.includes(acc.username);
+                const targetFollowers = getRealFollowerCount(acc.username);
                 return `
                     <div class="py-2.5 flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-sora-elevated border border-sora-border flex items-center justify-center text-xs font-extrabold">${handle.slice(1, 3).toUpperCase()}</div>
+                            <div class="w-9 h-9 rounded-full bg-sora-elevated border border-sora-border flex items-center justify-center text-xs font-extrabold">${acc.username.replace('@', '').slice(0, 2).toUpperCase()}</div>
                             <div>
-                                <p class="text-xs font-extrabold text-white">${handle}</p>
-                                <p class="text-[10px] text-zinc-400">SoraNet Creator</p>
+                                <p class="text-xs font-extrabold text-white">${escapeHtml(acc.username)}</p>
+                                <p class="text-[10px] text-zinc-400">${escapeHtml(acc.fullName)} • ${targetFollowers.toLocaleString()} followers</p>
                             </div>
                         </div>
-                        <button type="button" onclick="toggleFollowCreator('${handle}')" class="px-3 py-1 rounded-full text-xs font-bold ${isF ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/30' : 'bg-rose-600 text-white'}">
+                        <button type="button" onclick="toggleFollowCreator('${acc.username}')" class="px-3 py-1 rounded-full text-xs font-bold ${isF ? 'bg-zinc-800 text-emerald-400 border border-emerald-500/30' : 'bg-rose-600 text-white'}">
                             ${isF ? 'Following ✓' : 'Follow'}
                         </button>
                     </div>
@@ -1510,26 +1578,19 @@
             }).join('');
         }
 
-        function simulateReach1000Followers() {
-            myFollowers += 800;
-            writeStore(STORAGE.FOLLOWERS, myFollowers);
-            renderFriendsAndLive();
-            renderProfileView();
-            showToast(`Followers updated: ${myFollowers.toLocaleString()}`);
-        }
-
         function startLiveSession() {
-            if (myFollowers < 1000) {
-                showToast(`Need 1,000 followers to go Live (Current: ${myFollowers}).`);
+            const realFollowers = getRealFollowerCount(sessionUser?.username);
+            if (realFollowers < 1000) {
+                showToast(`1,000 real followers required to go Live (Current real followers: ${realFollowers}).`);
                 return;
             }
-            document.getElementById('liveStageStatusText').textContent = '🔴 YOU ARE LIVE • 1,000+ Followers Unlocked';
-            showToast('Live stream started!');
+            document.getElementById('liveStageStatusText').textContent = '🔴 YOU ARE LIVE • 1,000+ Real Followers';
+            showToast('Live stream active!');
         }
 
         function sendLiveGift(giftLabel, cost) {
             if (myCoins < cost) {
-                showToast('Not enough gift coins.');
+                showToast('Insufficient gift balance.');
                 return;
             }
             myCoins -= cost;
@@ -1537,10 +1598,10 @@
             const box = document.getElementById('liveChatMessages');
             const row = document.createElement('div');
             row.className = 'p-2 rounded-lg bg-amber-950/40 border border-amber-500/30 text-amber-200 font-bold';
-            row.textContent = `🎁 ${sessionUser?.username || '@me'} sent ${giftLabel} (-${cost} coins)`;
+            row.textContent = `🎁 ${sessionUser?.username || '@user'} sent ${giftLabel}`;
             box.appendChild(row);
             box.scrollTop = box.scrollHeight;
-            showToast(`Sent ${giftLabel}!`);
+            showToast(`Sent ${giftLabel}`);
         }
 
         function handleLiveChatSubmit(e) {
@@ -1556,14 +1617,40 @@
             const box = document.getElementById('liveChatMessages');
             const row = document.createElement('div');
             row.className = 'p-2 rounded-lg bg-sora-elevated';
-            row.innerHTML = `<span class="font-bold text-emerald-400">${sessionUser?.username || '@me'}:</span> <span class="text-white">${msg}</span>`;
+            row.innerHTML = `<span class="font-bold text-emerald-400">${escapeHtml(sessionUser?.username || '@user')}:</span> <span class="text-white">${escapeHtml(msg)}</span>`;
             box.appendChild(row);
             box.scrollTop = box.scrollHeight;
             inp.value = '';
         }
 
+        function renderInboxView() {
+            const followers = getRealFollowerCount(sessionUser?.username);
+            const following = getRealFollowingCount(sessionUser?.username);
+            document.getElementById('inboxActivitySummary').textContent = `${followers.toLocaleString()} followers • ${following.toLocaleString()} following`;
+
+            const bubblesRow = document.getElementById('inboxActiveBubblesRow');
+            const activeMembers = accounts.filter(a => !bannedUsers.includes(a.username));
+            if (activeMembers.length === 0) {
+                bubblesRow.innerHTML = `<span class="text-xs text-zinc-500">Active registered members appear here.</span>`;
+                return;
+            }
+            bubblesRow.innerHTML = activeMembers.map(m => `
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                    <div class="relative w-14 h-14 rounded-full bg-zinc-800 border-2 border-emerald-400 flex items-center justify-center text-xs font-black text-white">
+                        ${m.username.replace('@', '').slice(0, 2).toUpperCase()}
+                        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-sora-dark"></span>
+                    </div>
+                    <span class="text-[11px] text-zinc-300 max-w-[68px] truncate">${escapeHtml(m.username)}</span>
+                </div>
+            `).join('');
+        }
+
         function handleDmSubmit(e) {
             e.preventDefault();
+            if (!privacyPrefs.dms) {
+                showToast('Direct messages are disabled in Settings and privacy.');
+                return;
+            }
             const inp = document.getElementById('dmInput');
             const text = inp.value.trim();
             if (!text) return;
@@ -1575,13 +1662,13 @@
             const list = document.getElementById('dmMessagesList');
             const bubble = document.createElement('div');
             bubble.className = 'ml-auto bg-indigo-600/30 border border-indigo-500/40 p-2.5 rounded-2xl max-w-xs text-right';
-            bubble.innerHTML = `<p class="font-bold text-indigo-300 text-[11px]">${sessionUser?.username || '@me'}</p><p class="text-white mt-0.5">${text}</p>`;
+            bubble.innerHTML = `<p class="font-bold text-indigo-300 text-[11px]">${escapeHtml(sessionUser?.username || '@user')}</p><p class="text-white mt-0.5">${escapeHtml(text)}</p>`;
             list.appendChild(bubble);
             list.scrollTop = list.scrollHeight;
             inp.value = '';
         }
 
-        // --- 7. PROFILE VIEW ---
+        // --- 7. PROFILE VIEW (STRICT 0 FOR NEW ACCOUNTS, REAL COUNTS UP TO 100B) ---
         function setProfileTab(tab) {
             profileSubTab = tab;
             document.querySelectorAll('.prof-sub-tab').forEach(b => {
@@ -1595,39 +1682,49 @@
         }
 
         function renderProfileView() {
-            const name = sessionUser?.fullName || 'SoraNet Creator';
-            const handle = sessionUser?.username || '@soranet_creator';
+            const name = sessionUser?.fullName || 'Member';
+            const handle = sessionUser?.username || '@username';
             const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'SN';
+
+            const followingCount = getRealFollowingCount(handle);
+            const followerCount = getRealFollowerCount(handle);
+            const userPosts = posts.filter(p => p.creator === handle);
+            const totalRealLikes = userPosts.reduce((sum, p) => sum + (Array.isArray(p.likedBy) ? p.likedBy.length : 0), 0);
 
             document.getElementById('profileDisplayName').textContent = name;
             document.getElementById('profileHandleText').textContent = handle;
             document.getElementById('profileInitials').textContent = initials;
-            document.getElementById('statFollowingNum').textContent = followingList.length;
-            document.getElementById('statFollowersNum').textContent = myFollowers.toLocaleString();
-            document.getElementById('statLikesNum').textContent = formatCompact(likedIds.length * 125 + posts.length * 420);
+            document.getElementById('statFollowingNum').textContent = followingCount.toLocaleString();
+            document.getElementById('statFollowersNum').textContent = followerCount.toLocaleString();
+            document.getElementById('statLikesNum').textContent = totalRealLikes.toLocaleString();
 
-            let gridItems = posts;
+            let gridItems = userPosts;
             if (profileSubTab === 'reposts') {
                 gridItems = posts.filter(p => repostedIds.includes(p.id));
             } else if (profileSubTab === 'liked') {
-                gridItems = posts.filter(p => likedIds.includes(p.id));
+                gridItems = posts.filter(p => Array.isArray(p.likedBy) && p.likedBy.includes(handle));
             }
 
             const grid = document.getElementById('profileMediaGrid');
             if (gridItems.length === 0) {
-                grid.innerHTML = `<div class="col-span-3 py-8 text-center text-xs text-zinc-500">No items in ${profileSubTab} yet.</div>`;
+                grid.innerHTML = `<div class="col-span-3 py-8 text-center text-xs text-zinc-500">No ${profileSubTab} yet. Tap (+) to upload real media.</div>`;
                 return;
             }
 
             grid.innerHTML = gridItems.map(p => `
                 <div onclick="openDetailModal(${p.id})" class="relative aspect-square bg-sora-card border border-sora-border rounded-xl overflow-hidden cursor-pointer group">
-                    <img src="${p.mediaUrl}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition" onerror="this.src='https://placehold.co/400x400/18181b/f43f5e?text=SoraNet'">
+                    ${p.mediaType === 'video'
+                        ? `<video src="${p.mediaUrl}" class="w-full h-full object-cover"></video>`
+                        : p.mediaType === 'audio'
+                        ? `<div class="w-full h-full flex items-center justify-center bg-indigo-950 text-2xl">🎵</div>`
+                        : `<img src="${p.mediaUrl}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition">`
+                    }
                     <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-bold text-white">${p.duration}</span>
                 </div>
             `).join('');
         }
 
-        // --- 8. SETTINGS DRAWER (LANGUAGE, EARNINGS, PAYOUTS, ADMIN VAULT) ---
+        // --- 8. SETTINGS DRAWER, WALLET, PAYOUTS & OWNER VAULT ---
         const PAYOUT_OPTIONS = {
             ET: [
                 { name: 'Telebirr', note: 'Ethiopia Mobile Money' },
@@ -1637,7 +1734,7 @@
             ],
             US: [
                 { name: 'ACH Bank Transfer', note: 'USA USD Payout' },
-                { name: 'PayPal USA', note: 'Instant Creator Payout' }
+                { name: 'PayPal USA', note: 'Creator Payout' }
             ],
             CA: [
                 { name: 'Interac e-Transfer', note: 'Canada CAD Payout' },
@@ -1655,8 +1752,25 @@
 
         function openSettingsDrawer() {
             document.getElementById('settingsLangSelect').value = currentLang;
+            document.getElementById('prefPrivateAccount').checked = Boolean(privacyPrefs.privateAccount);
+            document.getElementById('prefComments').checked = Boolean(privacyPrefs.comments);
+            document.getElementById('prefDms').checked = Boolean(privacyPrefs.dms);
+            document.getElementById('prefDownloads').checked = Boolean(privacyPrefs.downloads);
+            document.getElementById('prefDataSaver').checked = Boolean(privacyPrefs.dataSaver);
+            document.getElementById('prefAds').checked = Boolean(privacyPrefs.ads);
+
             updateEarningsSimulator();
             renderPayoutMethodList();
+
+            if (vaultUnlocked) {
+                document.getElementById('ownerVaultLockBox').classList.add('hidden');
+                document.getElementById('ownerVaultPanel').classList.remove('hidden');
+                renderOwnerVaultAll();
+            } else {
+                document.getElementById('ownerVaultSecretInput').value = '';
+                document.getElementById('ownerVaultLockBox').classList.remove('hidden');
+                document.getElementById('ownerVaultPanel').classList.add('hidden');
+            }
             document.getElementById('settingsModal').classList.remove('hidden');
         }
 
@@ -1664,76 +1778,184 @@
             document.getElementById('settingsModal').classList.add('hidden');
         }
 
-        function changeLanguage(langCode) {
-            currentLang = langCode;
+        function toggleDrawerSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function savePrivacyPrefs() {
+            privacyPrefs = {
+                privateAccount: document.getElementById('prefPrivateAccount').checked,
+                comments: document.getElementById('prefComments').checked,
+                dms: document.getElementById('prefDms').checked,
+                downloads: document.getElementById('prefDownloads').checked,
+                dataSaver: document.getElementById('prefDataSaver').checked,
+                ads: document.getElementById('prefAds').checked
+            };
+            writeStore(STORAGE.PRIVACY, privacyPrefs);
+            showToast('Settings & privacy saved ✓');
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
             writeStore(STORAGE.LANG, currentLang);
-            document.documentElement.lang = langCode;
-            showToast(`Language set to ${langCode.toUpperCase()}`);
+            document.documentElement.lang = lang;
+            showToast(`Language updated (${lang.toUpperCase()})`);
         }
 
         function updateEarningsSimulator() {
-            const views = parseInt(document.getElementById('simViewsRange')?.value || '330000', 10);
-            const etb = Math.round((views / 1000) * 195);
-            const usd = ((views / 1000) * 1.5).toFixed(2);
+            const views = parseInt(document.getElementById('simViewsRange').value || '0', 10);
+            const etb = Math.round((views / 1000) * 354.5 * 0.55);
+            const usd = (etb / 130).toFixed(2);
             document.getElementById('simViewsLabel').textContent = `${views.toLocaleString()} Views`;
             document.getElementById('simEarningsETB').textContent = `${etb.toLocaleString()} ETB`;
             document.getElementById('simEarningsUSD').textContent = `≈ $${usd} USD`;
         }
 
         function renderPayoutMethodList() {
-            const region = document.getElementById('payoutRegionFilter')?.value || 'ET';
+            const region = document.getElementById('payoutRegionFilter').value;
             const list = PAYOUT_OPTIONS[region] || PAYOUT_OPTIONS.ET;
-            document.getElementById('payoutMethodList').innerHTML = list.map((m, i) => `
-                <button type="button" onclick="showToast('Selected ${m.name}')" class="text-left p-2.5 rounded-xl bg-sora-dark border ${i === 0 ? 'border-emerald-500/60' : 'border-sora-border'} hover:border-zinc-500 transition">
+            document.getElementById('payoutMethodList').innerHTML = list.map(m => `
+                <div class="p-2.5 rounded-xl bg-sora-dark border border-sora-border">
                     <p class="text-xs font-extrabold text-white">${m.name}</p>
                     <p class="text-[10px] text-zinc-400">${m.note}</p>
-                </button>
+                </div>
             `).join('');
         }
 
         function handleWithdrawSubmit() {
-            const acc = document.getElementById('withdrawAccountInput').value.trim();
-            if (!acc) {
-                showToast('Please enter a payout account or number.');
+            const acct = document.getElementById('withdrawAccountInput').value.trim();
+            if (!acct) {
+                showToast('Enter your Telebirr, E-birr, or bank account first.');
                 return;
             }
             document.getElementById('withdrawAccountInput').value = '';
-            showToast(`Payout request sent for ${acc} ✓`);
+            showToast(`Payout request submitted for ${acct}`);
         }
 
-        // --- Owner-Only Admin Vault ---
+        // --- Owner Vault Logic ---
+        function recordOwnerAudit(entry) {
+            ownerAuditLog.unshift(`[${new Date().toLocaleTimeString()}] ${entry}`);
+            ownerAuditLog = ownerAuditLog.slice(0, 30);
+            writeStore(STORAGE.OWNER_AUDIT, ownerAuditLog);
+            renderOwnerAuditLog();
+        }
+
+        function getOwnerAdsAvailable() {
+            const twelveMonthRuleTotal = 10000000 * 12; // 120,000,000
+            return Math.max(0, twelveMonthRuleTotal - ownerAdsWithdrawn);
+        }
+
         function unlockAdminVault() {
             const code = document.getElementById('ownerVaultSecretInput').value.trim();
-            if (code !== 'sora-admin-120m') {
-                showToast('Invalid Owner Secret Code.');
+            if (code !== ownerPin) {
+                recordOwnerAudit(`Failed PIN attempt by ${sessionUser?.username || 'user'}.`);
+                showToast('🔒 Invalid Owner Private PIN.');
                 return;
             }
+            vaultUnlocked = true;
+            document.getElementById('ownerVaultSecretInput').value = '';
             document.getElementById('ownerVaultLockBox').classList.add('hidden');
             document.getElementById('ownerVaultPanel').classList.remove('hidden');
+            recordOwnerAudit(`Owner Vault unlocked by ${sessionUser?.username || 'Owner'}.`);
+            renderOwnerVaultAll();
+            showToast('🔓 Owner Vault unlocked');
+        }
+
+        function lockAdminVault() {
+            vaultUnlocked = false;
+            document.getElementById('ownerVaultLockBox').classList.remove('hidden');
+            document.getElementById('ownerVaultPanel').classList.add('hidden');
+            showToast('🔒 Owner Vault locked');
+        }
+
+        function updateOwnerPin() {
+            const nextPin = document.getElementById('newOwnerPinInput').value.trim();
+            if (nextPin.length < 4) {
+                showToast('New Owner PIN must be at least 4 characters.');
+                return;
+            }
+            ownerPin = nextPin;
+            writeStore(STORAGE.OWNER_PIN, ownerPin);
+            document.getElementById('newOwnerPinInput').value = '';
+            recordOwnerAudit('Owner Private PIN changed.');
+            showToast('Owner Private PIN updated ✓');
+        }
+
+        function handleOwnerAdsWithdraw() {
+            const channel = document.getElementById('ownerWithdrawChannel').value;
+            const amount = parseInt(document.getElementById('ownerWithdrawAmount').value || '0', 10);
+            const dest = document.getElementById('ownerWithdrawDestination').value.trim();
+            const available = getOwnerAdsAvailable();
+
+            if (!amount || amount <= 0) {
+                showToast('Enter a valid amount.');
+                return;
+            }
+            if (!dest) {
+                showToast('Enter destination phone or bank account.');
+                return;
+            }
+            if (amount > available) {
+                showToast('Amount exceeds available Owner Ads balance.');
+                return;
+            }
+
+            ownerAdsWithdrawn += amount;
+            writeStore(STORAGE.OWNER_ADS_WITHDRAWN, ownerAdsWithdrawn);
+            document.getElementById('ownerWithdrawAmount').value = '';
+            document.getElementById('ownerWithdrawDestination').value = '';
+            recordOwnerAudit(`Withdrew ${amount.toLocaleString()} via ${channel} (${dest}).`);
+            renderOwnerVaultAll();
+            showToast(`Withdrew ${amount.toLocaleString()} via ${channel} ✓`);
+        }
+
+        function renderOwnerVaultAll() {
+            const available = getOwnerAdsAvailable();
+            document.getElementById('ownerVaultAdsBalance').textContent = `${available.toLocaleString()} ETB`;
+            document.getElementById('ownerVaultAdsBreakdown').textContent =
+                `Rule: 10,000,000/month × 12 = 120,000,000/year • Withdrawn: -${ownerAdsWithdrawn.toLocaleString()}`;
             renderAdminVaultLists();
-            showToast('🔓 Owner-Only Admin Vault unlocked');
+            renderOwnerAuditLog();
+        }
+
+        function renderOwnerAuditLog() {
+            const el = document.getElementById('ownerAuditLogList');
+            if (!el) return;
+            el.innerHTML = ownerAuditLog.map(line => `<p class="border-b border-white/5 pb-1">${escapeHtml(line)}</p>`).join('');
         }
 
         function renderAdminVaultLists() {
-            document.getElementById('adminUsersModerationList').innerHTML = modUsers.map((u, idx) => `
-                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-sora-dark border border-sora-border">
-                    <div>
-                        <span class="font-extrabold text-white">${u.handle}</span>
-                        <span class="text-zinc-400 ml-1.5">(${u.followers.toLocaleString()} followers)</span>
-                        ${u.warned7d ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">7d Warn</span>' : ''}
-                        ${u.banned ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">Banned</span>' : ''}
-                    </div>
-                    <div class="flex gap-1.5">
-                        <button type="button" onclick="adminIssue7dWarn(${idx})" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold">⚠️ 7d Warn</button>
-                        <button type="button" onclick="adminToggleBan(${idx})" class="px-2 py-1 rounded-lg bg-rose-600 text-white font-bold">${u.banned ? 'Unban' : 'Ban'}</button>
-                    </div>
-                </div>
-            `).join('');
+            const container = document.getElementById('adminUsersModerationList');
+            if (accounts.length === 0) {
+                container.innerHTML = `<p class="text-zinc-500">No registered accounts yet.</p>`;
+            } else {
+                container.innerHTML = accounts.map((acc, idx) => {
+                    const isBanned = bannedUsers.includes(acc.username);
+                    const isWarned = warnedUsers.includes(acc.username);
+                    const realFollowers = getRealFollowerCount(acc.username);
+                    return `
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-sora-dark border border-sora-border">
+                            <div>
+                                <span class="font-extrabold text-white">${escapeHtml(acc.username)}</span>
+                                <span class="text-zinc-400 ml-1.5">(${realFollowers.toLocaleString()} real followers)</span>
+                                ${isWarned ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">⚠️ 7d Warn</span>' : ''}
+                                ${isBanned ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">Removed/Banned</span>' : ''}
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="adminIssue7dWarn(${idx})" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold">⚠️ 7d Warn</button>
+                                <button type="button" onclick="adminToggleBan(${idx})" class="px-2 py-1 rounded-lg bg-rose-600 text-white font-bold">${isBanned ? 'Restore' : 'Remove / Ban'}</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
-            document.getElementById('adminReportsModerationList').innerHTML = reportsList.length
+            const repEl = document.getElementById('adminReportsModerationList');
+            repEl.innerHTML = reportsList.length
                 ? reportsList.map((r, idx) => `
                     <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sora-dark border border-rose-500/30">
-                        <span class="text-zinc-200"><strong class="text-rose-400">${r.target}:</strong> ${r.reason}</span>
+                        <span class="text-zinc-200"><strong class="text-rose-400">${escapeHtml(r.target)}:</strong> ${escapeHtml(r.reason)}</span>
                         <button type="button" onclick="adminResolveReport(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">Resolve</button>
                     </div>
                 `).join('')
@@ -1741,31 +1963,65 @@
         }
 
         function adminIssue7dWarn(idx) {
-            modUsers[idx].warned7d = true;
-            writeStore(STORAGE.USERS_MOD, modUsers);
-            if (modUsers[idx].handle === (sessionUser?.username || '@soranet_creator')) {
+            const target = accounts[idx]?.username;
+            if (!target) return;
+            if (!warnedUsers.includes(target)) {
+                warnedUsers.push(target);
+                writeStore(STORAGE.WARNED_USERS, warnedUsers);
+            }
+            if (sessionUser && sessionUser.username === target) {
                 triggerSevenDayWarning('Owner issued a 7-day warning to your account.');
             }
-            renderAdminVaultLists();
-            showToast(`7-day warning sent to ${modUsers[idx].handle}`);
+            recordOwnerAudit(`Issued 7-day warning to ${target}.`);
+            renderOwnerVaultAll();
+            showToast(`7-day warning issued to ${target}`);
         }
 
         function adminToggleBan(idx) {
-            modUsers[idx].banned = !modUsers[idx].banned;
-            writeStore(STORAGE.USERS_MOD, modUsers);
-            renderAdminVaultLists();
-            showToast(`${modUsers[idx].handle} ${modUsers[idx].banned ? 'banned' : 'restored'}`);
+            const target = accounts[idx]?.username;
+            if (!target) return;
+            const pos = bannedUsers.indexOf(target);
+            let nowBanned = false;
+            if (pos >= 0) {
+                bannedUsers.splice(pos, 1);
+            } else {
+                bannedUsers.push(target);
+                nowBanned = true;
+            }
+            writeStore(STORAGE.BANNED_USERS, bannedUsers);
+            recordOwnerAudit(`${nowBanned ? 'Removed/Banned' : 'Restored'} ${target}.`);
+
+            if (nowBanned && sessionUser && sessionUser.username === target) {
+                lockAdminVault();
+                handleLogout();
+                showToast(`🚫 ${target} removed from SoraNet`);
+                return;
+            }
+            renderAllViews();
+            renderOwnerVaultAll();
+            showToast(`${target} ${nowBanned ? 'removed/banned' : 'restored'}`);
         }
 
         function adminResolveReport(idx) {
+            const resolved = reportsList[idx];
             reportsList.splice(idx, 1);
             writeStore(STORAGE.REPORTS, reportsList);
-            renderAdminVaultLists();
+            if (resolved) recordOwnerAudit(`Resolved report against ${resolved.target}.`);
+            renderOwnerVaultAll();
             showToast('Report resolved ✓');
         }
 
-        // --- Helpers & Boot ---
+        // --- Utilities ---
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function formatCompact(num) {
+            if (num >= 1000000000) return (num / 1000000000).toFixed(1) + 'B';
             if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
             if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
             return String(num);
@@ -1783,14 +2039,19 @@
         }
 
         function renderAllViews() {
+            if (sessionUser && warnedUsers.includes(sessionUser.username) && !activeWarning) {
+                activeWarning = { reason: 'Owner issued a 7-day warning to your account.', days: 7 };
+                writeStore(STORAGE.WARNING, activeWarning);
+            }
             renderWarningBanner();
             renderHomeFeed();
             renderFriendsAndLive();
+            renderInboxView();
             renderProfileView();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            if (sessionUser && sessionUser.username) {
+            if (sessionUser && sessionUser.username && !bannedUsers.includes(sessionUser.username)) {
                 document.getElementById('authGateScreen').classList.add('hidden');
                 document.getElementById('mainAppShell').classList.remove('hidden');
                 renderAllViews();
