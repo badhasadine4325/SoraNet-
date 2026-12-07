@@ -2063,3 +2063,190 @@
     </script>
 </body>
 </html>
+import express from "express";
+import cors from "cors";
+import crypto from "crypto";
+
+const app = express();
+const PORT = process.env.PORT || 4000;
+
+// Linkii GitHub Pages kee qofa akka hayyamu gochuu
+app.use(
+  cors({
+    origin: ["https://badhasadine4325.github.io", "http://localhost:3000"],
+    methods: ["GET", "POST"],
+  })
+);
+app.use(express.json());
+
+// Bu'uura kuusaa (Production irratti database dhugaa akka PostgreSQL/Supabase fayyadami)
+const wallets = new Map();
+const transactions = [];
+
+function getWallet(userId) {
+  if (!wallets.has(userId)) {
+    wallets.set(userId, { userId, balanceETB: 0, ownerVaultETB: 0 });
+  }
+  return wallets.get(userId);
+}
+
+// 1. Kaffaltii Galchuu / Ad Credit (Deposit / Ad Revenue)
+app.post("/api/wallet/deposit", async (req, res) => {
+  try {
+    const { userId, amountETB, channel, sourceType = "deposit", reference } = req.body;
+    const amount = Number(amountETB);
+
+    if (!userId || !Number.isFinite(amount) || amount <= 0) {
+      return res.status(400).json({ ok: false, error: "User ID fi maallaqa sirrii galchi." });
+    }
+
+    // Asirratti API payment gateway / bank webhook mirkaneessa (fakkeenyaaf Telebirr / Stripe / Bank API)
+    // const apiKey = process.env.PAYMENT_API_KEY;
+
+    const wallet = getWallet(userId);
+    wallet.balanceETB = Number((wallet.balanceETB + amount).toFixed(2));
+
+    if (sourceType === "ad_revenue") {
+      wallet.ownerVaultETB = Number((wallet.ownerVaultETB + amount).toFixed(2));
+    }
+
+    const tx = {
+      id: "TX_" + crypto.randomBytes(6).toString("hex").toUpperCase(),
+      userId,
+      type: sourceType,
+      channel: channel || "Telebirr",
+      amountETB: amount,
+      reference: reference || null,
+      status: "completed",
+      createdAt: new Date().toISOString(),
+    };
+    transactions.unshift(tx);
+
+    return res.json({
+      ok: true,
+      transaction: tx,
+      wallet,
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: "Rakkoon server uumameera." });
+  }
+});
+
+// 2. Kaffaltii Baasuu (Withdraw Payout)
+app.post("/api/wallet/withdraw", async (req, res) => {
+  try {
+    const { userId, amountETB, channel, accountNumber } = req.body;
+    const amount = Number(amountETB);
+
+    if (!userId || !Number.isFinite(amount) || amount <= 0 || !channel || !accountNumber) {
+      return res.status(400).json({
+        ok: false,
+        error: "User ID, maallaqa, karaa kaffaltii, fi lakkoofsa herregaa guuti.",
+      });
+    }
+
+    const wallet = getWallet(userId);
+    if (wallet.balanceETB < amount) {
+      return res.status(400).json({
+        ok: false,
+        error: "Balance ga'aa hin qabdu.",
+        currentBalanceETB: wallet.balanceETB,
+      });
+    }
+
+    // Asirratti payout API (Telebirr / E-birr / CBE / Awash / Global payout) waamama
+    wallet.balanceETB = Number((wallet.balanceETB - amount).toFixed(2));
+
+    const tx = {
+      id: "WD_" + crypto.randomBytes(6).toString("hex").toUpperCase(),
+      userId,
+      type: "withdraw",
+      channel,
+      accountNumber,
+      amountETB: amount,
+      status: "processing",
+      createdAt: new Date().toISOString(),
+    };
+    transactions.unshift(tx);
+
+    return res.json({
+      ok: true,
+      transaction: tx,
+      wallet,
+    });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: "Kaffaltii baasuu irratti rakkoon uumame." });
+  }
+});
+
+// 3. Herrega fi Galmee Kaffaltii Ilaaluu (Wallet & Transactions)
+app.get("/api/wallet/:userId", (req, res) => {
+  const { userId } = req.params;
+  const wallet = getWallet(userId);
+  const userTx = transactions.filter((t) => t.userId === userId);
+  return res.json({ ok: true, wallet, transactions: userTx });
+});
+
+app.listen(PORT, () => {
+  console.log(`SoraNet Payment Backend running on port ${PORT}`);
+});
+        
+const BACKEND_STORAGE_KEY = "soranet_backend_url_v1";
+
+function getBackendUrl() {
+  return (localStorage.getItem(BACKEND_STORAGE_KEY) || "").trim().replace(/\/+$/, "");
+}
+
+function setBackendUrl(url) {
+  const clean = (url || "").trim().replace(/\/+$/, "");
+  localStorage.setItem(BACKEND_STORAGE_KEY, clean);
+  return clean;
+}
+
+async function syncWalletFromBackend(userId) {
+  const baseUrl = getBackendUrl();
+  if (!baseUrl || !userId) return null;
+
+  const res = await fetch(`${baseUrl}/api/wallet/${encodeURIComponent(userId)}`);
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || "Wallet fiduu hin dandeenye.");
+  }
+  return data; // { ok, wallet, transactions }
+}
+
+async function requestBackendDeposit({ userId, amountETB, channel, sourceType = "deposit", reference = "" }) {
+  const baseUrl = getBackendUrl();
+  if (!baseUrl) {
+    throw new Error("Jalqaba Backend URL galchi.");
+  }
+
+  const res = await fetch(`${baseUrl}/api/wallet/deposit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId, amountETB, channel, sourceType, reference }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || "Kaffaltii galchuun hin danda'amne.");
+  }
+  return data;
+}
+
+async function requestBackendWithdraw({ userId, amountETB, channel, accountNumber }) {
+  const baseUrl = getBackendUrl();
+  if (!baseUrl) {
+    throw new Error("Jalqaba Backend URL galchi.");
+  }
+
+  const res = await fetch(`${baseUrl}/api/wallet/withdraw`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId, amountETB, channel, accountNumber }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || "Kaffaltii baasuun hin danda'amne.");
+  }
+  return data;
+}
